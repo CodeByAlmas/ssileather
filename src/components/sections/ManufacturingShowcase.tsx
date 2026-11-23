@@ -5,20 +5,20 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { TransitionLink } from "@/components/motion/TransitionProvider";
-import { IMAGES } from "@/lib/site";
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Apni facility images public/manufacturing/ folder me in exact naamon se rakh kar use karein
 const FACILITY_IMAGES = {
-  heroFloor: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1600&auto=format&fit=crop",
-  materials: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=1400&auto=format&fit=crop",
-  preparation: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?q=80&w=1400&auto=format&fit=crop",
-  construction: "https://images.unsplash.com/photo-1590736969955-71cc94801759?q=80&w=1400&auto=format&fit=crop",
-  finishing: "https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?q=80&w=1400&auto=format&fit=crop",
-  skivingMachine: "https://images.unsplash.com/photo-1565688534245-05d6b5be184a?q=80&w=1000&auto=format&fit=crop",
-  dieCutting: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=1000&auto=format&fit=crop",
-  finalQc: IMAGES.quality,
-};
+  heroFloor: "/manufacturing/hero-floor.jpg",
+  materials: "/manufacturing/materials.jpg",
+  preparation: "/manufacturing/preparation.jpg",
+  construction: "/manufacturing/construction.jpg",
+  finishing: "/manufacturing/finishing.jpg",
+  skivingMachine: "/manufacturing/skiving-machine.jpg",
+  dieCutting: "/manufacturing/die-cutting.jpg",
+  finalQc: "/manufacturing/final-qc.jpg",
+} as const;
 
 interface DepartmentBlock {
   num: string;
@@ -269,7 +269,22 @@ export default function ManufacturingShowcase() {
       <section
         className="pt-32 sm:pt-40 md:pt-44 pb-16 sm:pb-24 bg-[#F8F7F4]"
         aria-labelledby="mfg-hero-title"
+        itemScope
+        itemType="https://schema.org/Organization"
       >
+        <meta itemProp="name" content="SS International" />
+        <meta itemProp="url" content="https://www.ssileather.com/manufacturing" />
+        <div
+          itemProp="address"
+          itemScope
+          itemType="https://schema.org/PostalAddress"
+          className="hidden"
+        >
+          <meta itemProp="addressLocality" content="Kanpur" />
+          <meta itemProp="addressRegion" content="Uttar Pradesh" />
+          <meta itemProp="addressCountry" content="IN" />
+        </div>
+
         <div className="max-w-[1560px] mx-auto px-6 sm:px-8 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
             {/* Left Column: Title, Intro & Anchor */}
@@ -438,6 +453,7 @@ export default function ManufacturingShowcase() {
                         src={dept.image}
                         alt={dept.title}
                         fill
+                        loading="lazy"
                         sizes="(max-width: 1024px) 100vw, 50vw"
                         className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                       />
@@ -518,6 +534,7 @@ export default function ManufacturingShowcase() {
                   src={FACILITY_IMAGES.skivingMachine}
                   alt="Leather splitting and edge skiving machinery"
                   fill
+                  loading="lazy"
                   sizes="(max-width: 1024px) 100vw, 33vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
@@ -541,6 +558,7 @@ export default function ManufacturingShowcase() {
                   src={FACILITY_IMAGES.dieCutting}
                   alt="Hydraulic leather strap and tip die cutting"
                   fill
+                  loading="lazy"
                   sizes="(max-width: 1024px) 100vw, 33vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
@@ -672,6 +690,7 @@ export default function ManufacturingShowcase() {
                 src={FACILITY_IMAGES.finalQc}
                 alt="Final quality inspection table at SS International Kanpur"
                 fill
+                loading="lazy"
                 sizes="(max-width: 1024px) 100vw, 58vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
