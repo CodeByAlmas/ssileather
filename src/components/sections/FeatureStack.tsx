@@ -24,6 +24,45 @@ const EDITORIAL_IMAGES = {
   solarRoof: "/editorial/solar-roof.jpg",
 };
 
+// Apni 5 certification images public/certifications/ folder me in naamon se save karein
+const CERTIFICATIONS = [
+  {
+    name: "EU REACH Compliant",
+    label: "EU REACH & Chemical Safety Compliant",
+    src: "/certifications/reach-compliant.png",
+    width: 120,
+    height: 96,
+  },
+  {
+    name: "ISO 9001 Certified",
+    label: "ISO 9001 Quality Management System",
+    src: "/certifications/iso-9001.png",
+    width: 112,
+    height: 112,
+  },
+  {
+    name: "Leather Working Group",
+    label: "LWG-Aligned Tannery Sourcing",
+    src: "/certifications/lwg-logo.png",
+    width: 156,
+    height: 84,
+  },
+  {
+    name: "MSME ZED Certification",
+    label: "Zero Defect Zero Effect Certified",
+    src: "/certifications/zed-logo.png",
+    width: 112,
+    height: 112,
+  },
+  {
+    name: "MSME Government of India",
+    label: "Registered MSME Export Enterprise",
+    src: "/certifications/msme-certificate.png",
+    width: 112,
+    height: 112,
+  },
+] as const;
+
 /**
  * Helper to generate a multi-box polygon clip-path so ANY floating image
  * overlapping the headline turns those exact letters pure white.
@@ -670,6 +709,10 @@ export default function FeatureStack() {
       >
         <meta itemProp="name" content="SS International" />
         <meta itemProp="url" content="https://www.ssileather.com" />
+        <meta
+          itemProp="knowsAbout"
+          content="EU REACH Compliant Leather, ISO 9001 Quality Management, Leather Working Group Sourcing, MSME ZED Certified Manufacturing"
+        />
         <div
           itemProp="address"
           itemScope
@@ -759,17 +802,17 @@ export default function FeatureStack() {
                 REACH-compliant <br /> materials &amp; testing.
               </h4>
               <p className="text-neutral-600 text-sm sm:text-[15px] leading-relaxed">
-                Honest quality in every belt—crafted with EU REACH-compliant hides and nickel-free hardware to meet strict global buyer standards.
+                Honest quality in every belt—crafted with EU REACH-compliant hides, LWG-aligned tannery sourcing, and nickel-free hardware to meet strict global buyer standards.
               </p>
             </div>
 
             <div className="space-y-2.5">
               <span className="font-mono text-xs text-neutral-400 block font-semibold">02</span>
               <h4 className="font-bold text-lg sm:text-xl text-neutral-950 tracking-tight leading-snug">
-                Transparent export <br /> &amp; consistent quality.
+                ISO 9001 &amp; MSME ZED <br /> quality discipline.
               </h4>
               <p className="text-neutral-600 text-sm sm:text-[15px] leading-relaxed">
-                End-to-end control from raw processing to finished goods ensures uniform leather grading, stable pricing, and reliable FOB/CIF delivery.
+                Certified quality management and Zero Defect Zero Effect manufacturing ensure uniform leather grading, stable pricing, and reliable FOB/CIF delivery.
               </p>
             </div>
 
@@ -784,56 +827,42 @@ export default function FeatureStack() {
             </div>
           </div>
 
-          {/* 4-Column Compliance & Export Assurance Strip */}
-          <div className="border-y border-neutral-200 py-10 grid grid-cols-2 lg:grid-cols-4 gap-8 items-center justify-items-center text-center">
-            <div className="flex flex-col items-center space-y-2.5">
-              <div className="w-16 h-11 bg-[#0B5FA5] text-white font-sans font-bold text-sm tracking-tight flex items-center justify-center rounded-[2px] shadow-xs">
-                REACH
-              </div>
-              <span className="text-xs font-sans text-neutral-700 font-medium">
-                REACH-Compliant Leather &amp; Hardware
-              </span>
-            </div>
-
-            <div className="flex flex-col items-center space-y-2.5">
-              <div className="w-14 h-14 rounded-full border-2 border-[#B91C1C] text-[#B91C1C] flex flex-col items-center justify-center leading-none">
-                <span className="text-[8px] font-mono uppercase tracking-wider font-bold">EXPORT</span>
-                <span className="text-xs font-sans font-bold mt-0.5">FOB / CIF</span>
-              </div>
-              <span className="text-xs font-sans text-neutral-700 font-medium">
-                Global Logistics &amp; Transparent Pricing
-              </span>
-            </div>
-
-            <div className="flex flex-col items-center space-y-2.5">
-              <div className="w-24 h-11 border border-neutral-400 rounded-full flex items-center justify-center px-3">
-                <span className="font-serif italic text-xs text-neutral-800 font-semibold leading-tight">
-                  Since 2009
-                </span>
-              </div>
-              <span className="text-xs font-sans text-neutral-700 font-medium">
-                Kanpur Heritage &mdash; Verified Batch QC
-              </span>
-            </div>
-
-            <div className="flex items-center justify-center">
-              <TransitionLink
-                href="/why-choose-us"
-                className="inline-flex items-center gap-1.5 text-xs font-sans font-medium text-neutral-900 hover:opacity-70 transition-opacity text-left leading-snug"
+          {/* 5-Column Accredited Certifications & Registrations Strip */}
+          <div
+            className="border-y border-neutral-200 py-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 sm:gap-10 items-center justify-items-center text-center"
+            role="list"
+            aria-label="SS International Certifications and Compliance Standards"
+          >
+            {CERTIFICATIONS.map((cert) => (
+              <div
+                key={cert.name}
+                role="listitem"
+                className="flex flex-col items-center space-y-3 group"
               >
-                <span>
-                  Certifications <br /> &amp; compliance ↗
+                <div className="relative h-16 sm:h-20 w-28 sm:w-32 flex items-center justify-center">
+                  <Image
+                    src={cert.src}
+                    alt={`${cert.name} — ${cert.label}`}
+                    width={cert.width}
+                    height={cert.height}
+                    sizes="(max-width: 640px) 112px, 128px"
+                    loading="lazy"
+                    className="h-14 sm:h-16 w-auto max-w-[120px] object-contain transition-transform duration-300 ease-out group-hover:scale-105 select-none"
+                  />
+                </div>
+                <span className="text-xs font-sans text-neutral-700 font-medium max-w-[180px] leading-snug">
+                  {cert.label}
                 </span>
-              </TransitionLink>
-            </div>
+              </div>
+            ))}
           </div>
 
           <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <TransitionLink
-              href="/why-choose-us"
+              href="/responsibility"
               className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-sans font-medium text-neutral-900 border-b border-neutral-900 pb-1.5 hover:gap-3 transition-all"
             >
-              <span>Why global buyers choose SS International</span>
+              <span>Explore standards, REACH &amp; ZED compliance</span>
               <span>↗</span>
             </TransitionLink>
 
