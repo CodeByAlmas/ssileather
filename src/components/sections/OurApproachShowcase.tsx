@@ -5,9 +5,20 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { TransitionLink } from "@/components/motion/TransitionProvider";
-import { IMAGES } from "@/lib/site";
 
 gsap.registerPlugin(ScrollTrigger);
+
+// Apni images public/approach/ folder me in exact naamon se rakh kar use karein
+const APPROACH_IMAGES = {
+  reach: "/approach/01-reach.jpg",
+  delivery: "/approach/02-delivery.jpg",
+  craft: "/approach/03-craft.jpg",
+  quality: "/approach/04-quality.jpg",
+  pricing: "/approach/05-pricing.jpg",
+  capacity: "/approach/06-capacity.jpg",
+  seasonal: "/approach/07-seasonal.jpg",
+  moq: "/approach/08-moq.jpg",
+} as const;
 
 interface ApproachStep {
   num: string;
@@ -25,7 +36,7 @@ const APPROACH_PILLARS: ApproachStep[] = [
     body: "All leathers, dyes, and hardware components follow international chemical safety standards. We maintain strict control over tanning, finishing, and sourcing in Kanpur so every shipment meets EU REACH and global buyer compliance requirements.",
     highlight: "Compliance: Batch-tested hides & nickel-free hardware ready for vendor audits.",
     caption: "01 / REACH-COMPLIANT HIDE SELECTION AT SS INTERNATIONAL",
-    image: IMAGES.reach,
+    image: APPROACH_IMAGES.reach,
   },
   {
     num: "02",
@@ -33,7 +44,7 @@ const APPROACH_PILLARS: ApproachStep[] = [
     body: "Structured production planning and defined quality checkpoints keep schedules reliable from raw hide cutting to final packing. Clear communication and realistic lead times let your merchandising team plan launches without surprises.",
     highlight: "Lead time: Typically 2–4 weeks standard export dispatch after sample sign-off.",
     caption: "02 / SCHEDULED PRODUCTION & EXPORT DISPATCH FLOOR",
-    image: IMAGES.delivery,
+    image: APPROACH_IMAGES.delivery,
   },
   {
     num: "03",
@@ -41,7 +52,7 @@ const APPROACH_PILLARS: ApproachStep[] = [
     body: "Precise strap cutting, high-density stitching, hand-burnished edge finishing, and secure buckle fitting by master leather artisans. Every belt is inspected piece-by-piece for consistent tension and clean presentation.",
     highlight: "Finishing: Multi-coat Italian edge paint & reinforced keeper loops.",
     caption: "03 / EDGE BURNISHING & ARTISAN STITCHING LINE",
-    image: IMAGES.craft,
+    image: APPROACH_IMAGES.craft,
   },
   {
     num: "04",
@@ -49,7 +60,7 @@ const APPROACH_PILLARS: ApproachStep[] = [
     body: "In-house tanning and finishing keep hide thickness (3.0mm–4.2mm), colour stability, and supple hand-feel uniform across production runs—ensuring repeat seasonal orders match your approved reference sample.",
     highlight: "Uniformity: Controlled drum-dyeing & gauge calibration across every lot.",
     caption: "04 / IN-HOUSE TANNING & COLOUR CALIBRATION",
-    image: IMAGES.quality,
+    image: APPROACH_IMAGES.quality,
   },
   {
     num: "05",
@@ -57,7 +68,7 @@ const APPROACH_PILLARS: ApproachStep[] = [
     body: "Transparent commercial quotes with clear FOB (Nhava Sheva / Mundra) and CIF destination options, itemized honestly by leather grade, strap width, buckle metallurgy, and order volume.",
     highlight: "Commercials: Zero hidden surcharges with locked-in batch rate sheets.",
     caption: "05 / TRANSPARENT EXPORT COSTING & DOCUMENTATION",
-    image: IMAGES.pricing,
+    image: APPROACH_IMAGES.pricing,
   },
   {
     num: "06",
@@ -65,7 +76,7 @@ const APPROACH_PILLARS: ApproachStep[] = [
     body: "We support both year-round core programmes and peak-season volume spikes, offering dedicated capacity of up to 50,000 belts per month as your primary or strategic backup manufacturing partner.",
     highlight: "Scale: 50,000+ belts monthly capacity across formal, casual & polo lines.",
     caption: "06 / HIGH-VOLUME BELT ASSEMBLY CAPACITY IN KANPUR",
-    image: IMAGES.capacity,
+    image: APPROACH_IMAGES.capacity,
   },
   {
     num: "07",
@@ -73,7 +84,7 @@ const APPROACH_PILLARS: ApproachStep[] = [
     body: "New silhouettes, textures, and hardware combinations developed every season—from vibrant hand-stitched Argentine polo patterns to embossed western straps and custom-debossed brand loops.",
     highlight: "R&D Studio: Rapid prototyping from your sketch or physical reference.",
     caption: "07 / SEASONAL BUCKLE & TEXTURE DEVELOPMENT",
-    image: IMAGES.seasonal,
+    image: APPROACH_IMAGES.seasonal,
   },
   {
     num: "08",
@@ -81,7 +92,7 @@ const APPROACH_PILLARS: ApproachStep[] = [
     body: "Test a new capsule collection, market colourway, or pilot retail programme with a practical minimum order quantity before scaling into full container or bulk production.",
     highlight: "Trial runs: Refundable sample development & low-barrier pilot batches.",
     caption: "08 / PILOT BATCH & FLEXIBLE TRIAL PROGRAMME",
-    image: IMAGES.moq,
+    image: APPROACH_IMAGES.moq,
   },
 ];
 
@@ -150,7 +161,22 @@ export default function OurApproachShowcase() {
       <section
         className="pt-32 sm:pt-40 md:pt-44 pb-20 sm:pb-28 bg-[#F8F7F4]"
         aria-labelledby="approach-hero-title"
+        itemScope
+        itemType="https://schema.org/Organization"
       >
+        <meta itemProp="name" content="SS International" />
+        <meta itemProp="url" content="https://www.ssileather.com/why-choose-us" />
+        <div
+          itemProp="address"
+          itemScope
+          itemType="https://schema.org/PostalAddress"
+          className="hidden"
+        >
+          <meta itemProp="addressLocality" content="Kanpur" />
+          <meta itemProp="addressRegion" content="Uttar Pradesh" />
+          <meta itemProp="addressCountry" content="IN" />
+        </div>
+
         <div className="max-w-[1560px] mx-auto px-6 sm:px-8 md:px-12">
           <span className="oa-reveal font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-neutral-500 block mb-5 font-medium">
             OUR APPROACH &amp; BUYER ADVANTAGE
@@ -221,6 +247,8 @@ export default function OurApproachShowcase() {
                       src={item.image}
                       alt={item.title}
                       fill
+                      priority={idx === 0}
+                      loading={idx === 0 ? "eager" : "lazy"}
                       sizes="(max-width: 1024px) 100vw, 42vw"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
