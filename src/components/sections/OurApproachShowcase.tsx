@@ -42,7 +42,7 @@ const APPROACH_PILLARS: ApproachStep[] = [
     num: "02",
     title: "On-time delivery",
     body: "Structured production planning and defined quality checkpoints keep schedules reliable from raw hide cutting to final packing. Clear communication and realistic lead times let your merchandising team plan launches without surprises.",
-    highlight: "Lead time: Typically 2–4 weeks standard export dispatch after sample sign-off.",
+    highlight: "Lead time: 1–2 weeks sample development; 3–4 weeks standard bulk export dispatch.",
     caption: "02 / SCHEDULED PRODUCTION & EXPORT DISPATCH FLOOR",
     image: APPROACH_IMAGES.delivery,
   },
@@ -82,15 +82,15 @@ const APPROACH_PILLARS: ApproachStep[] = [
     num: "07",
     title: "Seasonal developments",
     body: "New silhouettes, textures, and hardware combinations developed every season—from vibrant hand-stitched Argentine polo patterns to embossed western straps and custom-debossed brand loops.",
-    highlight: "R&D Studio: Rapid prototyping from your sketch or physical reference.",
+    highlight: "R&D Studio: 5 expert sample makers turning sketches into prototypes in 1–2 weeks.",
     caption: "07 / SEASONAL BUCKLE & TEXTURE DEVELOPMENT",
     image: APPROACH_IMAGES.seasonal,
   },
   {
     num: "08",
     title: "Flexible MOQs for trials",
-    body: "Test a new capsule collection, market colourway, or pilot retail programme with a practical minimum order quantity before scaling into full container or bulk production.",
-    highlight: "Trial runs: Refundable sample development & low-barrier pilot batches.",
+    body: "Test a new capsule collection, market colourway, or pilot retail programme with a practical 500-piece trial MOQ before scaling into standard bulk orders of 1,000+ pieces.",
+    highlight: "MOQ Structure: 500 pcs trial MOQ & 1,000 pcs standard bulk order MOQ.",
     caption: "08 / PILOT BATCH & FLEXIBLE TRIAL PROGRAMME",
     image: APPROACH_IMAGES.moq,
   },
@@ -156,7 +156,7 @@ export default function OurApproachShowcase() {
       </div>
 
       {/* ========================================================
-          SECTION 1: EDITORIAL HERO (Capture01_3 Match)
+          SECTION 1: EDITORIAL HERO
          ======================================================== */}
       <section
         className="pt-32 sm:pt-40 md:pt-44 pb-20 sm:pb-28 bg-[#F8F7F4]"
@@ -198,7 +198,7 @@ export default function OurApproachShowcase() {
       </section>
 
       {/* ========================================================
-          SECTION 2: CLEAR PROCESS & 8 REASONS ACCORDION (Capture02 & 03)
+          SECTION 2: CLEAR PROCESS & 8 REASONS ACCORDION
          ======================================================== */}
       <section
         className="py-20 sm:py-28 md:py-32 border-t border-neutral-200 bg-white"
@@ -260,7 +260,7 @@ export default function OurApproachShowcase() {
               </p>
             </div>
 
-            {/* Right Column: Banox Interactive Numbered Accordion */}
+            {/* Right Column: Interactive Numbered Accordion */}
             <div className="lg:col-span-7 divide-y divide-neutral-200 border-b border-neutral-200">
               {APPROACH_PILLARS.map((item, idx) => {
                 const isOpen = idx === activeIdx;
@@ -310,7 +310,7 @@ export default function OurApproachShowcase() {
       </section>
 
       {/* ========================================================
-          SECTION 3: DEVELOPMENT WITH DEPTH (Capture04 Match)
+          SECTION 3: DEVELOPMENT WITH DEPTH
          ======================================================== */}
       <section
         className="py-20 sm:py-28 border-t border-neutral-200 bg-[#F8F7F4]"
@@ -331,7 +331,7 @@ export default function OurApproachShowcase() {
                 something tangible.
               </h2>
               <p className="font-sans text-neutral-600 text-sm leading-relaxed pt-1">
-                From a first sketch or physical reference to a production-ready belt sample, our Kanpur team helps you lock the right hide, buckle, and finish.
+                From a first sketch or physical reference to a production-ready belt sample in 1–2 weeks, our 5 expert sample makers help you lock the right hide, buckle, and finish.
               </p>
             </div>
 
@@ -344,7 +344,7 @@ export default function OurApproachShowcase() {
                 Monthly belt capacity
               </h3>
               <p className="font-sans text-neutral-600 text-sm leading-relaxed pt-1">
-                Scalable production lines supporting regular wholesale programmes as well as peak-season overflow without quality drift.
+                Scalable production lines supporting regular wholesale programmes (1,000 MOQ) as well as trial runs (500 MOQ) without quality drift.
               </p>
             </div>
 
@@ -378,7 +378,7 @@ export default function OurApproachShowcase() {
       </section>
 
       {/* ========================================================
-          SECTION 4: PRACTICAL STARTING POINT CTA (Capture05 Match)
+          SECTION 4: PRACTICAL STARTING POINT CTA
          ======================================================== */}
       <section
         className="py-20 sm:py-28 md:py-32 border-t border-neutral-200 bg-white"

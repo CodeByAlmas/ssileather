@@ -268,7 +268,7 @@ export default function ContactShowcase() {
                     </a>
                   </p>
                   <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-neutral-400">
-                    TYPICAL LEAD TIME: 2 TO 4 WEEKS &bull; {SITE.city}, INDIA
+                    SAMPLES: 1–2 WEEKS &bull; BULK: 3–4 WEEKS &bull; {SITE.city}, INDIA
                   </p>
                 </div>
 

@@ -16,7 +16,7 @@ export const SITE = {
   region: "Uttar Pradesh",
   country: "IN",
   capacity: "50,000 belts per month",
-  leadTime: "2 to 4 weeks for standard orders",
+  leadTime: "1 to 2 weeks for samples; 3 to 4 weeks for standard bulk orders",
   socials: {
     facebook: "https://www.facebook.com/232076240558975",
     instagram: "https://www.instagram.com/ssileather",
@@ -224,7 +224,7 @@ export const FAQS = [
   },
   {
     q: "How long does it take to process and deliver orders?",
-    a: "Standard orders usually take 2 to 4 weeks, depending on order size and customisation. Custom orders may take longer.",
+    a: "Sample development takes 1 to 2 weeks, while standard bulk production orders take 3 to 4 weeks depending on order size and customisation.",
   },
   {
     q: "Do you follow sustainable manufacturing practices?",
@@ -232,7 +232,7 @@ export const FAQS = [
   },
   {
     q: "What is your minimum order quantity?",
-    a: "We offer flexible MOQs for trial orders, so you can test a new design or pilot programme before scaling up. Contact us with your style and we will confirm.",
+    a: "Our MOQ is 500 pieces for trial orders and 1,000 pieces for standard bulk production orders, allowing you to test a new design before scaling up.",
   },
 ] as const;
 

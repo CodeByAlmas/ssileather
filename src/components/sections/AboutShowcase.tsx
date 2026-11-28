@@ -8,12 +8,8 @@ import { TransitionLink } from "@/components/motion/TransitionProvider";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Placeholder images — replace with actual Kanpur leather craft & leadership portraits anytime
 const ABOUT_IMAGES = {
-  valuesCraft: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?q=80&w=1400&auto=format&fit=crop",
-  leaderFounder: "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=900&auto=format&fit=crop",
-  leaderManufacturing: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=900&auto=format&fit=crop",
-  leaderStrategy: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=900&auto=format&fit=crop",
+  valuesCraft: "/editorial/craft.jpg",
 };
 
 interface LeaderProfile {
@@ -23,7 +19,6 @@ interface LeaderProfile {
   bio: string;
   contactLabel: string;
   contactHref: string;
-  image: string;
 }
 
 const LEADERSHIP_TEAM: LeaderProfile[] = [
@@ -34,7 +29,6 @@ const LEADERSHIP_TEAM: LeaderProfile[] = [
     bio: "The foundation of SS International. His vision drives traditional leather craftsmanship, ethical business integrity, and global excellence across every international partnership.",
     contactLabel: "Connect with leadership",
     contactHref: "/contact",
-    image: ABOUT_IMAGES.leaderFounder,
   },
   {
     role: "DIRECTOR OF MANUFACTURING & LEATHER OPERATIONS",
@@ -43,7 +37,6 @@ const LEADERSHIP_TEAM: LeaderProfile[] = [
     bio: "Leads leather production with engineering precision and operational efficiency—ensuring uniform hide processing, gauge calibration, and REACH-compliant quality from raw material to finished belts.",
     contactLabel: "+91 98391 85596",
     contactHref: "tel:+919839185596",
-    image: ABOUT_IMAGES.leaderManufacturing,
   },
   {
     role: "DIRECTOR OF PRODUCT STRATEGY & INTERNATIONAL BUSINESS",
@@ -52,7 +45,6 @@ const LEADERSHIP_TEAM: LeaderProfile[] = [
     bio: "Drives seasonal product innovation, private-label development, and global expansion—managing international buyer relationships and FOB/CIF export programmes.",
     contactLabel: "+91 80813 24540",
     contactHref: "tel:+918081324540",
-    image: ABOUT_IMAGES.leaderStrategy,
   },
 ];
 
@@ -137,7 +129,7 @@ export default function AboutShowcase() {
       </div>
 
       {/* ========================================================
-          1. HERO SECTION (Capture01_5 Match)
+          1. HERO SECTION
          ======================================================== */}
       <section
         className="pt-32 sm:pt-40 md:pt-44 pb-20 sm:pb-28 bg-[#F8F7F4]"
@@ -163,7 +155,7 @@ export default function AboutShowcase() {
       </section>
 
       {/* ========================================================
-          2. OUR STORY & YOUR TEAM IN KANPUR (Capture02_4 & 03)
+          2. OUR STORY & YOUR TEAM IN KANPUR
          ======================================================== */}
       <section
         className="py-20 sm:py-28 md:py-32 border-t border-neutral-200 bg-white"
@@ -226,14 +218,14 @@ export default function AboutShowcase() {
 
               <div className="mt-6 space-y-4 font-sans text-sm sm:text-[15px] text-neutral-600 leading-relaxed max-w-2xl">
                 <p>
-                  Our buyers work directly with our pattern engineers, leather technicians, and export merchandising team. From hand-drawn concepts and custom buckle finishes to REACH-compliant hide selection, we turn your brief into production-ready samples before scaling into bulk.
+                  Our buyers work directly with our 5 expert sample makers, leather technicians, and export merchandising team. From hand-drawn concepts and custom buckle finishes to REACH-compliant hide selection, we turn your brief into production-ready samples within 1–2 weeks before scaling into bulk.
                 </p>
                 <p>
                   Hand-stitched Polo belts, structured Formal Profile belts, Reversible styles, Ladies silhouettes, Western stamped straps, and leather pet collars are our everyday craft—shipped on clear FOB and CIF terms worldwide.
                 </p>
               </div>
 
-              {/* 2x2 Divided Capability Grid (Capture03 Top Right) */}
+              {/* 2x2 Divided Capability Grid */}
               <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-x-10 border-t border-neutral-200 max-w-2xl">
                 <div className="py-4 border-b border-neutral-200 font-sans text-xs sm:text-sm text-neutral-800 font-medium">
                   Concept &amp; seasonal belt development
@@ -251,7 +243,7 @@ export default function AboutShowcase() {
             </div>
           </div>
 
-          {/* Get to Know SSI Strip (Capture03 Middle) */}
+          {/* Get to Know SSI Strip */}
           <div className="py-10 border-b border-neutral-200 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <div className="lg:col-span-3">
               <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-neutral-500 font-semibold">
@@ -286,7 +278,7 @@ export default function AboutShowcase() {
             </div>
           </div>
 
-          {/* 4-Column Animated Company Metrics (Capture03 Bottom — Starts at 0) */}
+          {/* 4-Column Animated Company Metrics (Starts at 0) */}
           <div
             ref={metricsRowRef}
             className="pt-14 grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10"
@@ -331,14 +323,14 @@ export default function AboutShowcase() {
 
             <div>
               <span
-                data-count-target="350"
+                data-count-target="100"
                 data-count-suffix="+"
                 className="font-sans font-semibold text-4xl sm:text-5xl md:text-[3.5rem] text-neutral-950 block tracking-tight tabular-nums"
               >
                 0+
               </span>
               <span className="font-sans text-xs sm:text-sm text-neutral-500 mt-2 block">
-                Skilled leather artisans &amp; staff
+                Skilled leather workers &amp; artisans
               </span>
             </div>
           </div>
@@ -346,7 +338,7 @@ export default function AboutShowcase() {
       </section>
 
       {/* ========================================================
-          3. OUR VISION & VALUES (Capture04_4 & 05_3 — Real SSI Pillars)
+          3. OUR VISION & VALUES
          ======================================================== */}
       <section
         className="py-20 sm:py-28 md:py-32 border-t border-neutral-200 bg-[#F8F7F4]"
@@ -354,7 +346,7 @@ export default function AboutShowcase() {
       >
         <div className="max-w-[1560px] mx-auto px-6 sm:px-8 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center pb-16 sm:pb-20">
-            {/* Left Column: Real ssileather.com Core Values */}
+            {/* Left Column: Core Values */}
             <div className="lg:col-span-6">
               <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-neutral-500 block mb-4 font-medium">
                 OUR VISION &amp; CORE VALUES
@@ -398,7 +390,7 @@ export default function AboutShowcase() {
             </div>
           </div>
 
-          {/* 3-Column Values Breakdown (Capture05_3 Bottom) */}
+          {/* 3-Column Values Breakdown */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 sm:gap-12">
             <div className="border-t border-neutral-300 pt-6">
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400 block font-medium">
@@ -440,7 +432,7 @@ export default function AboutShowcase() {
       </section>
 
       {/* ========================================================
-          4. (03) THE PEOPLE — LEADERSHIP TEAM (Capture06_2 & 07_2)
+          4. (03) THE PEOPLE — LEADERSHIP TEAM (Typographic Cards, No Images)
          ======================================================== */}
       <section
         className="py-20 sm:py-28 md:py-32 border-t border-neutral-200 bg-white"
@@ -457,9 +449,9 @@ export default function AboutShowcase() {
                 id="leadership-title"
                 className="font-sans font-bold text-3xl sm:text-5xl md:text-[3.5rem] uppercase tracking-[-0.03em] text-neutral-950 leading-[0.96]"
               >
-                KNOW THE FACES. <br />
-                BUILD THE <br />
-                RELATIONSHIP.
+                DIRECT LEADERSHIP. <br />
+                BUILT ON <br />
+                ACCOUNTABILITY.
               </h2>
             </div>
 
@@ -470,49 +462,39 @@ export default function AboutShowcase() {
             </div>
           </div>
 
-          {/* 3-Column Leadership Cards (Real ssileather.com Leadership Data) */}
+          {/* 3-Column Leadership Cards (Typographic Name & Role Layout) */}
           <div className="pt-14 grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
-            {LEADERSHIP_TEAM.map((person) => (
+            {LEADERSHIP_TEAM.map((person, idx) => (
               <article
                 key={person.name}
-                className="flex flex-col justify-between"
+                className="border-t border-neutral-300 pt-7 flex flex-col justify-between"
                 itemScope
                 itemType="https://schema.org/Person"
               >
                 <div>
-                  <div
-                    onMouseEnter={() => setCursorVisible(true)}
-                    onMouseLeave={() => setCursorVisible(false)}
-                    className="relative aspect-[4/4.4] rounded-md overflow-hidden bg-neutral-200 shadow-sm cursor-none group"
-                  >
-                    <Image
-                      src={person.image}
-                      alt={`${person.name} — ${person.role} at SS International`}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    />
-                  </div>
-
-                  <span
-                    itemProp="jobTitle"
-                    className="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-neutral-500 block font-semibold"
-                  >
-                    {person.role}
+                  <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-neutral-400 block font-medium">
+                    0{idx + 1} / LEADERSHIP
                   </span>
 
                   <h3
                     itemProp="name"
-                    className="mt-2 font-sans font-bold text-2xl sm:text-[1.75rem] text-neutral-950 tracking-tight"
+                    className="mt-4 font-sans font-bold text-2xl sm:text-3xl text-neutral-950 tracking-tight"
                   >
                     {person.name}
                   </h3>
 
-                  <p className="mt-1 font-sans font-semibold text-xs text-neutral-800">
+                  <span
+                    itemProp="jobTitle"
+                    className="mt-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-neutral-500 block font-semibold"
+                  >
+                    {person.role}
+                  </span>
+
+                  <p className="mt-2 font-sans font-semibold text-xs text-neutral-800">
                     {person.qualification}
                   </p>
 
-                  <p className="mt-3.5 font-sans text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                  <p className="mt-4 font-sans text-xs sm:text-sm text-neutral-600 leading-relaxed">
                     {person.bio}
                   </p>
                 </div>

@@ -99,7 +99,7 @@ const SEQUENCE_STEPS = [
     num: "01",
     title: "Prototype",
     body: "Patterns, strap proportions, leather finishes, and buckle options developed around your design brief.",
-    timing: "7–10 days, indicative",
+    timing: "1–2 weeks, indicative",
     note: "The start date is confirmed after reviewing your tech pack or physical reference.",
   },
   {
@@ -120,7 +120,7 @@ const SEQUENCE_STEPS = [
     num: "04",
     title: "Bulk production",
     body: "In-house leather processing, cutting, stitching, edge finishing, and packing follow the approved specification.",
-    timing: "2–4 weeks, indicative",
+    timing: "3–4 weeks, indicative",
     note: "We lock the dispatch schedule once material readiness and line allocation are confirmed.",
   },
   {
@@ -135,7 +135,7 @@ const SEQUENCE_STEPS = [
 const COMMERCIAL_TERMS = [
   {
     label: "Minimum order",
-    value: "200–300 pieces per style, colour and leather grade (flexible trial MOQs available).",
+    value: "500 pieces for trial / capsule orders; 1,000 pieces for standard bulk production orders.",
   },
   {
     label: "Development charges",
@@ -211,8 +211,8 @@ export default function ManufacturingShowcase() {
       if (devRoomCountRef.current) {
         const devObj = { val: 0 };
         gsap.to(devObj, {
-          val: 25,
-          duration: 1.6,
+          val: 5,
+          duration: 1.4,
           ease: "power2.out",
           scrollTrigger: {
             trigger: devRoomCountRef.current,
@@ -264,7 +264,7 @@ export default function ManufacturingShowcase() {
       </div>
 
       {/* ========================================================
-          1. HERO SPLIT + 4 FACILITY METRICS (Capture01 & 02)
+          1. HERO SPLIT + 4 FACILITY METRICS
          ======================================================== */}
       <section
         className="pt-32 sm:pt-40 md:pt-44 pb-16 sm:pb-24 bg-[#F8F7F4]"
@@ -348,14 +348,14 @@ export default function ManufacturingShowcase() {
           >
             <div>
               <span
-                data-count-target="350"
+                data-count-target="100"
                 data-count-suffix="+"
                 className="font-sans font-semibold text-4xl sm:text-5xl md:text-[3.5rem] text-neutral-950 block tracking-tight tabular-nums"
               >
                 0+
               </span>
               <span className="font-sans text-xs sm:text-sm text-neutral-500 mt-2 block">
-                Artisans &amp; production staff
+                Skilled workers &amp; artisans
               </span>
             </div>
 
@@ -373,13 +373,13 @@ export default function ManufacturingShowcase() {
 
             <div>
               <span
-                data-count-target="25"
+                data-count-target="5"
                 className="font-sans font-semibold text-4xl sm:text-5xl md:text-[3.5rem] text-neutral-950 block tracking-tight tabular-nums"
               >
                 0
               </span>
               <span className="font-sans text-xs sm:text-sm text-neutral-500 mt-2 block">
-                Sample &amp; pattern makers
+                Expert sample &amp; pattern makers
               </span>
             </div>
 
@@ -404,7 +404,7 @@ export default function ManufacturingShowcase() {
       </section>
 
       {/* ========================================================
-          2. INSIDE THE FACILITY: 4 DEPARTMENTS (Capture03 to 08)
+          2. INSIDE THE FACILITY: 4 DEPARTMENTS
          ======================================================== */}
       <section
         id="inside-facility"
@@ -498,7 +498,7 @@ export default function ManufacturingShowcase() {
       </section>
 
       {/* ========================================================
-          3. EQUIPMENT & DEVELOPMENT ROOM (Capture08, 09 & 11)
+          3. EQUIPMENT & DEVELOPMENT ROOM
          ======================================================== */}
       <section
         className="py-20 sm:py-28 md:py-32 border-t border-neutral-200 bg-[#F8F7F4]"
@@ -571,7 +571,7 @@ export default function ManufacturingShowcase() {
               </p>
             </div>
 
-            {/* Shaded Development Room Card (Capture09 & 11) */}
+            {/* Shaded Development Room Card */}
             <div className="lg:col-span-4 bg-[#EFEDE8] border border-neutral-200/80 rounded-md p-8 sm:p-10 flex flex-col justify-between">
               <div>
                 <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-neutral-500 block font-medium">
@@ -584,10 +584,10 @@ export default function ManufacturingShowcase() {
                   0
                 </span>
                 <h3 className="mt-2 font-sans font-bold text-xl text-neutral-950">
-                  Sample makers
+                  Expert sample makers
                 </h3>
                 <p className="mt-3 font-sans text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                  Dedicated pattern and sample artisans convert hand-drawn sketches or physical references into production-ready belts.
+                  Dedicated pattern and sample artisans convert hand-drawn sketches or physical references into production-ready belts within 1–2 weeks.
                 </p>
 
                 <ul className="mt-6 space-y-2 font-sans text-xs sm:text-sm text-neutral-800">
@@ -619,7 +619,7 @@ export default function ManufacturingShowcase() {
       </section>
 
       {/* ========================================================
-          4. QUALITY CHECKPOINTS (Capture10)
+          4. QUALITY CHECKPOINTS
          ======================================================== */}
       <section
         className="py-20 sm:py-28 md:py-32 border-t border-neutral-200 bg-white"
@@ -703,7 +703,7 @@ export default function ManufacturingShowcase() {
       </section>
 
       {/* ========================================================
-          5. ROOM FOR YOUR NEXT COLLECTION + CATEGORY OUTPUT (Capture11 & 12)
+          5. ROOM FOR YOUR NEXT COLLECTION + CATEGORY OUTPUT
          ======================================================== */}
       <section
         className="py-20 sm:py-28 md:py-32 border-t border-neutral-200 bg-[#F8F7F4]"
@@ -781,7 +781,7 @@ export default function ManufacturingShowcase() {
             </div>
           </div>
 
-          {/* 3-Column Overview Strip (Capture12 Bottom) */}
+          {/* 3-Column Overview Strip */}
           <div className="pt-14 grid grid-cols-1 md:grid-cols-3 gap-10 sm:gap-12">
             <div>
               <h3 className="font-sans font-bold text-xl sm:text-2xl text-neutral-950 tracking-tight">
@@ -836,7 +836,7 @@ export default function ManufacturingShowcase() {
       </section>
 
       {/* ========================================================
-          6. WORKING WITH SSI + PRACTICAL DETAILS (Capture13)
+          6. WORKING WITH SSI + PRACTICAL DETAILS
          ======================================================== */}
       <section
         className="py-20 sm:py-28 md:py-32 border-t border-neutral-200 bg-white"
@@ -857,56 +857,68 @@ export default function ManufacturingShowcase() {
             What to share, what to expect, and how we move from your first reference to export dispatch.
           </p>
 
-          {/* 3 Practical Numbers (Start from 0) */}
+          {/* 4 Practical Numbers (Start from 0) */}
           <div
             ref={practicalMetricsRef}
-            className="mt-14 pt-12 border-t border-neutral-200 grid grid-cols-1 sm:grid-cols-3 gap-10"
+            className="mt-14 pt-12 border-t border-neutral-200 grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10"
           >
             <div>
               <span
-                data-count-target="200"
-                className="font-sans font-semibold text-5xl sm:text-6xl text-neutral-950 block tracking-tight tabular-nums"
+                data-count-target="500"
+                className="font-sans font-semibold text-4xl sm:text-5xl md:text-6xl text-neutral-950 block tracking-tight tabular-nums"
               >
                 0
               </span>
               <span className="font-sans text-xs sm:text-sm text-neutral-600 mt-2 block max-w-[220px]">
-                Minimum pieces per style / colourway for trial &amp; capsule orders
+                Trial MOQ pieces for capsule &amp; pilot runs
+              </span>
+            </div>
+
+            <div>
+              <span
+                data-count-target="1000"
+                className="font-sans font-semibold text-4xl sm:text-5xl md:text-6xl text-neutral-950 block tracking-tight tabular-nums"
+              >
+                0
+              </span>
+              <span className="font-sans text-xs sm:text-sm text-neutral-600 mt-2 block max-w-[220px]">
+                Standard MOQ pieces for bulk export orders
               </span>
             </div>
 
             <div>
               <div className="flex items-baseline gap-2">
                 <span
-                  data-count-target="2"
-                  data-count-suffix="–3"
-                  className="font-sans font-semibold text-5xl sm:text-6xl text-neutral-950 tracking-tight tabular-nums"
+                  data-count-target="1"
+                  data-count-suffix="–2"
+                  className="font-sans font-semibold text-4xl sm:text-5xl md:text-6xl text-neutral-950 tracking-tight tabular-nums"
                 >
                   0
                 </span>
-                <span className="font-sans font-semibold text-lg sm:text-xl text-neutral-950">
+                <span className="font-sans font-semibold text-base sm:text-xl text-neutral-950">
                   weeks
                 </span>
               </div>
               <span className="font-sans text-xs sm:text-sm text-neutral-600 mt-2 block">
-                Indicative prototype &amp; sample development
+                Sample development &amp; prototyping
               </span>
             </div>
 
             <div>
               <div className="flex items-baseline gap-2">
                 <span
-                  data-count-target="2"
+                  data-count-target="3"
                   data-count-suffix="–4"
-                  className="font-sans font-semibold text-5xl sm:text-6xl text-neutral-950 tracking-tight tabular-nums"
+                  className="font-sans font-semibold text-4xl sm:text-5xl md:text-6xl text-neutral-950 tracking-tight tabular-nums"
                 >
                   0
                 </span>
-                <span className="font-sans font-semibold text-lg sm:text-xl text-neutral-950">
+                <span className="font-sans font-semibold text-base sm:text-xl text-neutral-950">
                   weeks
                 </span>
               </div>
               <span className="font-sans text-xs sm:text-sm text-neutral-600 mt-2 block">
-                Indicative standard bulk export production
+                Standard bulk export production
               </span>
             </div>
           </div>
@@ -918,7 +930,7 @@ export default function ManufacturingShowcase() {
       </section>
 
       {/* ========================================================
-          7. 01 / YOUR STARTING POINT (Capture14)
+          7. 01 / YOUR STARTING POINT
          ======================================================== */}
       <section
         className="py-20 sm:py-28 md:py-32 border-t border-neutral-200 bg-[#F8F7F4]"
@@ -958,7 +970,7 @@ export default function ManufacturingShowcase() {
                 Buckle finish, REACH chemical compliance, and packaging requirements.
               </li>
               <li className="py-4 font-sans text-sm text-neutral-800">
-                Indicative order quantity by style and colourway, plus target delivery window.
+                Indicative order quantity (500 trial MOQ / 1,000 standard order MOQ) and target delivery window.
               </li>
             </ul>
 
@@ -980,7 +992,7 @@ export default function ManufacturingShowcase() {
       </section>
 
       {/* ========================================================
-          8. 02 / DEVELOPMENT TO DELIVERY (Capture15 & 16)
+          8. 02 / DEVELOPMENT TO DELIVERY
          ======================================================== */}
       <section
         className="py-20 sm:py-28 md:py-32 border-t border-neutral-200 bg-white"
@@ -1033,7 +1045,7 @@ export default function ManufacturingShowcase() {
       </section>
 
       {/* ========================================================
-          9. 03 / COMMERCIAL FIT + FINAL CTA (Capture17 & 18)
+          9. 03 / COMMERCIAL FIT + FINAL CTA
          ======================================================== */}
       <section
         className="py-20 sm:py-28 md:py-32 border-t border-neutral-200 bg-[#F8F7F4]"
@@ -1075,7 +1087,7 @@ export default function ManufacturingShowcase() {
             SS International — Established 2009, Kanpur, Uttar Pradesh, India. Indicative commercial terms are confirmed in writing for each project.
           </p>
 
-          {/* Final Next Step CTA (Capture18 Bottom) */}
+          {/* Final Next Step CTA */}
           <div className="mt-20 sm:mt-24 pt-16 border-t border-neutral-200">
             <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-neutral-500 block mb-4 font-medium">
               THE NEXT STEP

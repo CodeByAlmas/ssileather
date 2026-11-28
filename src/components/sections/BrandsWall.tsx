@@ -8,6 +8,8 @@ const CLIENTS = [
   { name: "Alvaro Castagnino", src: "/clients/alvaro.png", width: 250, height: 88 },
   { name: "St. Valentine", src: "/clients/st-valentine.png", width: 225, height: 80 },
   { name: "Hunt India", src: "/clients/hunt.png", width: 240, height: 84 },
+  { name: "Van Heusen", src: "/clients/van-heusen.png", width: 240, height: 80 },
+  { name: "Peter England", src: "/clients/peter-england.png", width: 235, height: 82 },
 ] as const;
 
 export default function BrandsWall() {
@@ -22,9 +24,20 @@ export default function BrandsWall() {
       itemType="https://schema.org/Organization"
     >
       <meta itemProp="name" content="SS International" />
+      <meta itemProp="url" content="https://www.ssileather.com" />
+      <div
+        itemProp="address"
+        itemScope
+        itemType="https://schema.org/PostalAddress"
+        className="hidden"
+      >
+        <meta itemProp="addressLocality" content="Kanpur" />
+        <meta itemProp="addressRegion" content="Uttar Pradesh" />
+        <meta itemProp="addressCountry" content="IN" />
+      </div>
+
       <div className="max-w-[1560px] mx-auto px-6 sm:px-8 md:px-12">
-        
-        {/* Section Header (Banox Font & Layout Proportions with Original SSI Copy) */}
+        {/* Section Header (Editorial Font & Layout Proportions with Original SSI Copy) */}
         <div className="pb-12 sm:pb-16 border-b border-neutral-200">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7">

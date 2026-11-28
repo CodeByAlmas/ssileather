@@ -5,20 +5,19 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { TransitionLink } from "@/components/motion/TransitionProvider";
-import { IMAGES } from "@/lib/site";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Placeholder editorial images — replace paths anytime with your own Kanpur facility & community photos
+// Apni images public/responsibility/ folder me in exact naamon se rakh kar use karein
 const RESPONSIBILITY_IMAGES = {
-  materialSourcing: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=1200&auto=format&fit=crop",
-  tanningProcessLeft: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=800&auto=format&fit=crop",
-  tanningProcessRight: "https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=800&auto=format&fit=crop",
-  resourceCutting: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?q=80&w=1200&auto=format&fit=crop",
-  workplace: "https://images.unsplash.com/photo-1590736969955-71cc94801759?q=80&w=1400&auto=format&fit=crop",
-  safetySupport: IMAGES.craft,
-  skillDevelopment: IMAGES.quality,
-};
+  materialSourcing: "/responsibility/material-sourcing.jpg",
+  tanningProcessLeft: "/responsibility/tanning-left.jpg",
+  tanningProcessRight: "/responsibility/tanning-right.jpg",
+  resourceCutting: "/responsibility/resource-cutting.jpg",
+  workplace: "/responsibility/workplace.jpg",
+  safetySupport: "/responsibility/safety-support.jpg",
+  skillDevelopment: "/responsibility/skill-development.jpg",
+} as const;
 
 interface StandardRecord {
   id: string;
@@ -175,12 +174,27 @@ export default function ResponsibilityShowcase() {
       </div>
 
       {/* ========================================================
-          1. HERO SECTION (Capture01_4 Match)
+          1. HERO SECTION
          ======================================================== */}
       <section
         className="pt-32 sm:pt-40 md:pt-44 pb-20 sm:pb-28 bg-[#F8F7F4]"
         aria-labelledby="resp-hero-title"
+        itemScope
+        itemType="https://schema.org/Organization"
       >
+        <meta itemProp="name" content="SS International" />
+        <meta itemProp="url" content="https://www.ssileather.com/responsibility" />
+        <div
+          itemProp="address"
+          itemScope
+          itemType="https://schema.org/PostalAddress"
+          className="hidden"
+        >
+          <meta itemProp="addressLocality" content="Kanpur" />
+          <meta itemProp="addressRegion" content="Uttar Pradesh" />
+          <meta itemProp="addressCountry" content="IN" />
+        </div>
+
         <div className="max-w-[1560px] mx-auto px-6 sm:px-8 md:px-12">
           <span className="resp-hero-reveal font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-neutral-500 block mb-5 font-medium">
             RESPONSIBILITY &amp; SOCIAL AWARENESS
@@ -201,7 +215,7 @@ export default function ResponsibilityShowcase() {
       </section>
 
       {/* ========================================================
-          2. BETTER CHOICES: 3 PILLARS GRID (Capture02_3 to 04_2)
+          2. BETTER CHOICES: 3 PILLARS GRID
          ======================================================== */}
       <section
         id="environmental-commitments"
@@ -244,6 +258,7 @@ export default function ResponsibilityShowcase() {
                   src={RESPONSIBILITY_IMAGES.materialSourcing}
                   alt="REACH-compliant leather hide sourcing at SS International Kanpur"
                   fill
+                  loading="lazy"
                   sizes="(max-width: 1024px) 100vw, 33vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
@@ -291,7 +306,7 @@ export default function ResponsibilityShowcase() {
               </div>
             </div>
 
-            {/* COLUMN 02: Controlled Processing & Compliance (Dual Side-by-Side Thumbnails like Capture03_5) */}
+            {/* COLUMN 02: Controlled Processing & Compliance */}
             <div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
@@ -304,6 +319,7 @@ export default function ResponsibilityShowcase() {
                       src={RESPONSIBILITY_IMAGES.tanningProcessLeft}
                       alt="In-house leather processing floor in Kanpur"
                       fill
+                      loading="lazy"
                       sizes="(max-width: 1024px) 50vw, 17vw"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
@@ -323,6 +339,7 @@ export default function ResponsibilityShowcase() {
                       src={RESPONSIBILITY_IMAGES.tanningProcessRight}
                       alt="Responsible facility operations at SS International"
                       fill
+                      loading="lazy"
                       sizes="(max-width: 1024px) 50vw, 17vw"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
@@ -392,6 +409,7 @@ export default function ResponsibilityShowcase() {
                   src={RESPONSIBILITY_IMAGES.resourceCutting}
                   alt="Precision strap cutting to minimize leather waste"
                   fill
+                  loading="lazy"
                   sizes="(max-width: 1024px) 100vw, 33vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
@@ -449,7 +467,7 @@ export default function ResponsibilityShowcase() {
             </div>
           </div>
 
-          {/* Animated Metric Strip (Capture05_2 Top — Starts at 0) */}
+          {/* Animated Metric Strip (Starts at 0) */}
           <div
             ref={impactStripRef}
             className="mt-20 sm:mt-28 pt-14 border-t border-neutral-900 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
@@ -492,7 +510,7 @@ export default function ResponsibilityShowcase() {
       </section>
 
       {/* ========================================================
-          3. STANDARDS REGISTER (Capture05_2 Bottom to 08)
+          3. STANDARDS REGISTER
          ======================================================== */}
       <section
         id="standards-register"
@@ -522,7 +540,7 @@ export default function ResponsibilityShowcase() {
             </div>
           </div>
 
-          {/* 2x2 Register Grid (Capture06 & 07 Layout) */}
+          {/* 2x2 Register Grid */}
           <div className="pt-14 grid grid-cols-1 lg:grid-cols-2 gap-x-14 gap-y-14">
             {STANDARDS_REGISTER.map((rec) => (
               <div key={rec.id} className="border-t border-neutral-300 pt-8">
@@ -583,7 +601,7 @@ export default function ResponsibilityShowcase() {
             ))}
           </div>
 
-          {/* 3-Item Verification Footer (Capture08 Match) */}
+          {/* 3-Item Verification Footer */}
           <div className="mt-16 pt-14 border-t border-neutral-300 grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16">
             <div>
               <h3 className="font-sans font-bold text-xl sm:text-2xl text-neutral-950 tracking-tight">
@@ -626,7 +644,7 @@ export default function ResponsibilityShowcase() {
       </section>
 
       {/* ========================================================
-          4. (05) OUR INITIATIVES & SOCIAL AWARENESS (Capture09_2 to 11_2)
+          4. (05) OUR INITIATIVES & SOCIAL AWARENESS
          ======================================================== */}
       <section
         className="py-20 sm:py-28 md:py-32 border-t border-neutral-200 bg-white"
@@ -655,7 +673,7 @@ export default function ResponsibilityShowcase() {
             </div>
           </div>
 
-          {/* Row 1: 01 / A Fair & Respectful Workplace (Capture09_2) */}
+          {/* Row 1: 01 / A Fair & Respectful Workplace */}
           <div className="py-16 sm:py-20 border-b border-neutral-200 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
             <div className="lg:col-span-6">
               <div
@@ -667,6 +685,7 @@ export default function ResponsibilityShowcase() {
                   src={RESPONSIBILITY_IMAGES.workplace}
                   alt="Artisans and team members at SS International Kanpur"
                   fill
+                  loading="lazy"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
@@ -711,7 +730,7 @@ export default function ResponsibilityShowcase() {
             </div>
           </div>
 
-          {/* Row 2: 3-Column Community & Education Split (Capture10_2 & 11_2) */}
+          {/* Row 2: 3-Column Community & Education Split */}
           <div className="pt-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
             {/* Column 02: Workplace Safety & Everyday Support */}
             <div className="lg:col-span-4 flex flex-col justify-between">
@@ -725,6 +744,7 @@ export default function ResponsibilityShowcase() {
                     src={RESPONSIBILITY_IMAGES.safetySupport}
                     alt="Safe workstations and protective gear at SS International"
                     fill
+                    loading="lazy"
                     sizes="(max-width: 1024px) 100vw, 33vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
@@ -762,6 +782,7 @@ export default function ResponsibilityShowcase() {
                     src={RESPONSIBILITY_IMAGES.skillDevelopment}
                     alt="Artisan skill training in belt craftsmanship"
                     fill
+                    loading="lazy"
                     sizes="(max-width: 1024px) 100vw, 33vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
@@ -787,7 +808,7 @@ export default function ResponsibilityShowcase() {
               </div>
             </div>
 
-            {/* Column 04: Shaded Education & Community Welfare Card (Real ssileather.com Social Awareness Data) */}
+            {/* Column 04: Shaded Education & Community Welfare Card */}
             <div className="lg:col-span-4 bg-[#F4F2ED] border border-neutral-200/80 rounded-md p-8 flex flex-col justify-between">
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-neutral-500 block font-medium">
@@ -832,7 +853,7 @@ export default function ResponsibilityShowcase() {
             </div>
           </div>
 
-          {/* Bottom Summary Bar (Capture11_2 Bottom) */}
+          {/* Bottom Summary Bar */}
           <div className="mt-20 pt-10 border-t border-neutral-200 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5">
               <h3 className="font-sans font-bold text-2xl sm:text-3xl text-neutral-950 tracking-tight">
