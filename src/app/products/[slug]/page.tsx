@@ -1,131 +1,160 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import LeatherSwatch from "@/components/ui/LeatherSwatch";
-import Button from "@/components/ui/Button";
-import JsonLd from "@/components/seo/JsonLd";
+import CategoryCatalogShowcase from "@/components/sections/CategoryCatalogShowcase";
 import { TransitionLink } from "@/components/motion/TransitionProvider";
-import { breadcrumbSchema, productSchema } from "@/lib/schema";
-import { PRODUCTS, SITE, productBySlug } from "@/lib/site";
+import JsonLd from "@/components/seo/JsonLd";
+import {
+  BELT_CATEGORIES,
+  getCategoryBySlug,
+  getItemsForCategory,
+} from "@/lib/catalog";
+import { breadcrumbSchema } from "@/lib/schema";
+import { PRODUCTS, productBySlug } from "@/lib/site";
 
-type Params = Promise<{ slug: string }>;
-
-export function generateStaticParams() {
-  return PRODUCTS.map((p) => ({ slug: p.slug }));
+interface PageProps {
+  params: Promise<{ slug: string }>;
 }
 
-export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+export function generateStaticParams() {
+  const categoryParams = BELT_CATEGORIES.map((cat) => ({
+    slug: cat.slug,
+  }));
+  const productParams = PRODUCTS.map((prod) => ({
+    slug: prod.slug,
+  }));
+  return [...categoryParams, ...productParams];
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const p = productBySlug(slug);
-  if (!p) return {};
-  const title =
-    p.group === "belts"
-      ? `${p.name} Manufacturer & Bulk Supplier | SS International`
-      : `${p.name} Manufacturer & Wholesale | SS International`;
+
+  // 1. Check if slug is one of the 4 main belt categories
+  const category = getCategoryBySlug(slug);
+  if (category) {
+    const count = category.endNum - category.startNum + 1;
+    return {
+      title: `${category.title} Leather Belts (${category.codePrefix} Series) | SS International`,
+      description: `Explore ${count} export-grade ${category.title.toLowerCase()} leather belts (${category.codePrefix}-${category.startNum} to ${category.codePrefix}-${category.endNum}) manufactured in Kanpur, India by SS International.`,
+      alternates: {
+        canonical: `https://www.ssileather.com/products/${category.slug}`,
+      },
+    };
+  }
+
+  // 2. Fallback to individual product metadata
+  const product = productBySlug(slug);
+  if (!product) return {};
+
   return {
-    title,
-    description: `${p.summary} Bulk and private-label supply from Kanpur, India. ${p.body.split(". ")[0]}.`.slice(0, 300),
-    alternates: { canonical: `/products/${p.slug}` },
+    title: `${product.name} Manufacturer & Exporter | SS International Kanpur`,
+    description: `${product.summary} ${product.body}`,
+    alternates: {
+      canonical: `https://www.ssileather.com/products/${product.slug}`,
+    },
   };
 }
 
-const OPTIONS = [
-  "Leather type and finish",
-  "Colour and thread",
-  "Buckle and hardware",
-  "Logo embossing or debossing",
-  "Size range",
-  "Packing for your market",
-];
-
-export default async function ProductPage({ params }: { params: Params }) {
+export default async function ProductOrCategoryPage({ params }: PageProps) {
   const { slug } = await params;
-  const p = productBySlug(slug);
-  if (!p) notFound();
 
-  const related = PRODUCTS.filter((x) => x.group === p.group && x.slug !== p.slug).slice(0, 3);
+  // 1. Render Dedicated Category Catalog Page
+  const category = getCategoryBySlug(slug);
+  if (category) {
+    const items = getItemsForCategory(category);
+
+    const itemListSchema = {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: `${category.title} — SS International Leather Belt Collection`,
+      numberOfItems: items.length,
+      itemListElement: items.map((item, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        item: {
+          "@type": "Product",
+          name: item.name,
+          sku: item.code,
+          image: `https://www.ssileather.com${item.image}`,
+          brand: {
+            "@type": "Brand",
+            name: "SS International",
+          },
+          manufacturer: {
+            "@type": "Organization",
+            name: "SS International",
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "Kanpur",
+              addressRegion: "Uttar Pradesh",
+              addressCountry: "IN",
+            },
+          },
+        },
+      })),
+    };
+
+    return (
+      <main>
+        <JsonLd
+          data={[
+            breadcrumbSchema([
+              { name: "Home", path: "/" },
+              { name: "Lookbook", path: "/products" },
+              { name: category.title, path: `/products/${category.slug}` },
+            ]),
+            itemListSchema,
+          ]}
+        />
+        <CategoryCatalogShowcase category={category} items={items} />
+      </main>
+    );
+  }
+
+  // 2. Fallback for individual product slugs from site.ts
+  const product = productBySlug(slug);
+  if (!product) {
+    notFound();
+  }
 
   return (
-    <>
+    <main className="bg-[#F8F7F4] text-neutral-900 min-h-screen pt-32 sm:pt-40 pb-24">
       <JsonLd
-        data={[
-          productSchema(p),
-          breadcrumbSchema([
-            { name: "Home", path: "/" },
-            { name: p.group === "belts" ? "Belts" : "Accessories", path: "/#products" },
-            { name: p.name, path: `/products/${p.slug}` },
-          ]),
-        ]}
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Products", path: "/products" },
+          { name: product.name, path: `/products/${product.slug}` },
+        ])}
       />
-      <div className="wrap pt-40 pb-24 md:pt-48">
-        <nav aria-label="Breadcrumb" className="text-stone mb-10 text-sm">
-          <TransitionLink href="/" className="link-draw">Home</TransitionLink>
-          <span className="mx-2">/</span>
-          <TransitionLink href="/#products" className="link-draw">Products</TransitionLink>
-          <span className="mx-2">/</span>
-          <span className="text-bone" aria-current="page">{p.name}</span>
-        </nav>
-
-        <div className="grid items-start gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <h1 className="display h-xl text-bone">{p.name}</h1>
-            <p className="lede mt-8">{p.body}</p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Button href="/contact">Request a quote</Button>
-              <Button href={`mailto:${SITE.email}?subject=${encodeURIComponent(p.name + " enquiry")}`} variant="ghost" icon={false}>
-                Email us
-              </Button>
-            </div>
-          </div>
-          <div className="lg:col-span-6">
-            <div className="aspect-[4/3] overflow-hidden rounded-2xl">
-              <LeatherSwatch
-                slug={`pdp-${p.slug}`}
-                tone={p.tone}
-                stitch={p.stitch}
-                variant={p.group === "belts" ? "belt" : "collar"}
-                label={`${p.name} illustration`}
-                className="h-full w-full"
-              />
-            </div>
-          </div>
+      <div className="max-w-[1560px] mx-auto px-6 sm:px-8 md:px-12">
+        <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-neutral-500 block mb-4 font-medium">
+          SS INTERNATIONAL &bull; {product.group.toUpperCase()}
+        </span>
+        <h1 className="font-sans font-bold text-4xl sm:text-6xl uppercase tracking-[-0.04em] text-neutral-950 leading-[0.95]">
+          {product.name}
+        </h1>
+        <p className="mt-6 font-sans text-lg sm:text-xl text-neutral-800 max-w-2xl">
+          {product.summary}
+        </p>
+        <p className="mt-4 font-sans text-sm sm:text-base text-neutral-600 leading-relaxed max-w-2xl">
+          {product.body}
+        </p>
+        <div className="mt-10 flex flex-wrap items-center gap-8">
+          <TransitionLink
+            href="/contact"
+            className="inline-flex items-center gap-3 bg-neutral-950 text-white font-mono text-xs uppercase tracking-widest px-7 py-4 rounded-sm hover:bg-neutral-800 transition-colors"
+          >
+            <span>Request Quote &amp; Samples</span>
+            <span aria-hidden="true">↗</span>
+          </TransitionLink>
+          <TransitionLink
+            href="/products"
+            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-neutral-950 border-b border-neutral-950 pb-1.5 hover:opacity-70 transition-opacity"
+          >
+            <span>Back to Lookbook</span>
+            <span aria-hidden="true">↗</span>
+          </TransitionLink>
         </div>
-
-        <section className="bg-ink mt-24 rounded-3xl p-8 md:p-14" aria-labelledby="opts-title">
-          <h2 id="opts-title" className="display h-md text-bone">Made to your sample.</h2>
-          <ul className="mt-10 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-            {OPTIONS.map((o) => (
-              <li key={o} className="border-bone/15 text-bone/85 border-t py-4">{o}</li>
-            ))}
-          </ul>
-          <p className="text-stone mt-8 max-w-[60ch]">
-            Standard lead time is 2 to 4 weeks. Samples are available for a nominal fee, refundable on bulk order.
-          </p>
-        </section>
-
-        <section className="mt-24" aria-labelledby="rel-title">
-          <h2 id="rel-title" className="display h-md text-bone">More from this range.</h2>
-          <ul className="mt-10 grid gap-6 md:grid-cols-3">
-            {related.map((r) => (
-              <li key={r.slug}>
-                <TransitionLink href={`/products/${r.slug}`} className="group block">
-                  <div className="aspect-[4/3] overflow-hidden rounded-xl">
-                    <LeatherSwatch
-                      slug={`rel-${r.slug}`}
-                      tone={r.tone}
-                      stitch={r.stitch}
-                      variant={r.group === "belts" ? "belt" : "collar"}
-                      label={`${r.name} illustration`}
-                      className="h-full w-full transition-transform duration-1000 ease-[var(--ease-out-expo)] group-hover:scale-[1.07]"
-                    />
-                  </div>
-                  <p className="text-bone group-hover:text-brass mt-4 text-lg font-medium transition-colors">{r.name}</p>
-                  <p className="text-stone mt-1 text-sm">{r.summary}</p>
-                </TransitionLink>
-              </li>
-            ))}
-          </ul>
-        </section>
       </div>
-    </>
+    </main>
   );
 }

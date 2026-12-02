@@ -1,6 +1,7 @@
 import Hero from "@/components/sections/Hero";
 import BrandsWall from "@/components/sections/BrandsWall";
 import FeatureStack from "@/components/sections/FeatureStack";
+import LatestCreationsMarquee from "@/components/sections/LatestCreationsMarquee";
 import FaqList from "@/components/sections/FaqList";
 import { TransitionLink } from "@/components/motion/TransitionProvider";
 import JsonLd from "@/components/seo/JsonLd";
@@ -15,21 +16,24 @@ export default function Home() {
       {/* 01. Hero */}
       <Hero />
 
-      {/* 02. Client Trust Wall (Banox "IN GOOD COMPANY.") */}
+      {/* 02. Client Trust Wall */}
       <BrandsWall />
 
-      {/* 03. Design, Craft & Compliance Depth (Banox {02}, {03} & {04}) */}
+      {/* 03. Design, Craft & Compliance Depth */}
       <FeatureStack />
 
-      {/* 04. Buyer Compliance & Standards Q&A */}
+      {/* 04. Our Latest Creations (Continuous Conveyor Showcase) */}
+      <LatestCreationsMarquee />
+
+      {/* 05. Buyer Compliance & Standards Q&A */}
       <section
-        className="bg-white py-20 sm:py-24 md:py-36 border-t border-neutral-200"
+        className="bg-white py-16 sm:py-24 md:py-28 border-t border-neutral-200"
         aria-labelledby="faq-title"
         itemScope
         itemType="https://schema.org/FAQPage"
       >
-        <div className="max-w-[1560px] mx-auto px-6 sm:px-8 md:px-12 grid gap-12 lg:gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+        <div className="max-w-[1560px] mx-auto px-6 sm:px-8 md:px-12 grid gap-10 lg:gap-16 lg:grid-cols-12 items-start">
+          <div className="lg:col-span-4 lg:sticky lg:top-28">
             <span className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-neutral-400 block mb-3 font-medium">
               STANDARDS &amp; PROTOCOLS
             </span>
@@ -40,7 +44,7 @@ export default function Home() {
               Buyer questions.
             </h2>
             <p className="mt-4 text-neutral-600 text-sm sm:text-base leading-relaxed">
-              Standard commercial, REACH testing, and sampling queries importers ask us first.
+              Standard commercial, REACH testing, MOQ, and sampling queries importers ask us first.
             </p>
             <div className="mt-8">
               <TransitionLink
@@ -54,7 +58,7 @@ export default function Home() {
           </div>
 
           <div className="lg:col-span-8">
-            <FaqList items={FAQS.slice(0, 4)} />
+            <FaqList items={FAQS} />
           </div>
         </div>
       </section>

@@ -21,6 +21,7 @@ interface BeltCard {
 interface BeltCategorySection {
   index: string;
   id: string;
+  categoryHref: string;
   headingLines: string[];
   bgClass: "bg-white" | "bg-[#F8F7F4]";
   summary: string;
@@ -34,37 +35,38 @@ const BELT_CATEGORIES: BeltCategorySection[] = [
   {
     index: "(01)",
     id: "formal-belts",
+    categoryHref: "/products/tailored-formals",
     headingLines: ["TAILORED &", "FORMAL."],
     bgClass: "bg-white",
     summary:
       "Clean, structured dress belts with hand-burnished edges, feather-edge padding, and REACH-compliant nickel-free brushed or matte buckles for tailored menswear.",
     thickness: "3.0mm – 3.5mm Calf & Buff",
-    moq: "300 pcs / style",
+    moq: "500 trial / 1,000 bulk",
     cards: [
       {
         id: "formal-1",
         title: "Milanese Padded Dress Belt",
-        code: "SSI-FM-01",
+        code: "SS-FB-102",
         spec: "32mm • Box Calf Finish • Brushed Satin Buckle",
-        slug: "one-side-belts",
+        slug: "products/tailored-formals",
         image: "/lookbook/formal-1.jpg",
         slot: "left",
       },
       {
         id: "formal-2",
         title: "Executive Edge-Burnished",
-        code: "SSI-FM-04",
+        code: "SS-FB-108",
         spec: "35mm • Italian Edge Paint • Gunmetal Pin",
-        slug: "one-side-belts",
+        slug: "products/tailored-formals",
         image: "/lookbook/formal-2.jpg",
         slot: "mid",
       },
       {
         id: "formal-3",
         title: "Savile Row Aniline Belt",
-        code: "SSI-FM-09",
+        code: "SS-FB-119",
         spec: "30mm • Full-Grain Aniline • Nickel-Free Brass",
-        slug: "one-side-belts",
+        slug: "products/tailored-formals",
         image: "/lookbook/formal-3.jpg",
         slot: "right",
       },
@@ -73,37 +75,38 @@ const BELT_CATEGORIES: BeltCategorySection[] = [
   {
     index: "(02)",
     id: "casual-belts",
+    categoryHref: "/products/everyday-casuals",
     headingLines: ["EVERYDAY", "CASUALS."],
     bgClass: "bg-[#F8F7F4]",
     summary:
       "Supple full-grain, vegetable-tanned, and heavy harness everyday straps crafted in Kanpur with contrast saddle stitching, washed patinas, and antique hardware.",
     thickness: "3.6mm – 4.2mm Full-Grain",
-    moq: "250 pcs / style",
+    moq: "500 trial / 1,000 bulk",
     cards: [
       {
         id: "casual-1",
         title: "Veg-Tan Bridle Everyday",
-        code: "SSI-CS-01",
+        code: "SS-CB-102",
         spec: "38mm • Drum-Dyed Hide • Antique Brass Roller",
-        slug: "one-side-belts",
+        slug: "products/everyday-casuals",
         image: "/lookbook/casual-1.jpg",
         slot: "left",
       },
       {
         id: "casual-2",
         title: "Heavy Stitch Harness Strap",
-        code: "SSI-CS-05",
+        code: "SS-CB-118",
         spec: "40mm • Waxed Contrast Stitch • Matte Nickel",
-        slug: "western-belts",
+        slug: "products/everyday-casuals",
         image: "/lookbook/casual-2.jpg",
         slot: "mid",
       },
       {
         id: "casual-3",
         title: "Tumbled Vintage Saddle",
-        code: "SSI-CS-08",
+        code: "SS-CB-138",
         spec: "38mm • Hand-Rubbed Patina • Solid Brass",
-        slug: "western-belts",
+        slug: "products/everyday-casuals",
         image: "/lookbook/casual-3.jpg",
         slot: "right",
       },
@@ -112,37 +115,38 @@ const BELT_CATEGORIES: BeltCategorySection[] = [
   {
     index: "(03)",
     id: "ladies-belts",
+    categoryHref: "/products/womens-ladies",
     headingLines: ["WOMEN'S &", "LADIES."],
     bgClass: "bg-white",
     summary:
       "Slim, sculpted women's waist and hip silhouettes in soft nappa, grained calf, and seasonal Pantone palettes with custom jewellery-grade buckles and keepers.",
     thickness: "2.8mm – 3.2mm Nappa & Calf",
-    moq: "250 pcs / style",
+    moq: "500 trial / 1,000 bulk",
     cards: [
       {
         id: "ladies-1",
         title: "Slim Sculpted Waist Belt",
-        code: "SSI-LD-02",
+        code: "SS-LB-102",
         spec: "20mm • Soft Nappa Grain • Gold-Tone Keeper",
-        slug: "ladies-belts",
+        slug: "products/womens-ladies",
         image: "/lookbook/ladies-1.jpg",
         slot: "left",
       },
       {
         id: "ladies-2",
         title: "Contour Trouser Silhouette",
-        code: "SSI-LD-05",
+        code: "SS-LB-110",
         spec: "25mm • Smooth Aniline • Minimalist Pin",
-        slug: "ladies-belts",
+        slug: "products/womens-ladies",
         image: "/lookbook/ladies-2.jpg",
         slot: "mid",
       },
       {
         id: "ladies-3",
         title: "Atelier Capsule Dress",
-        code: "SSI-LD-09",
+        code: "SS-LB-120",
         spec: "28mm • Custom Debossed Loop • Export Grade",
-        slug: "ladies-belts",
+        slug: "products/womens-ladies",
         image: "/lookbook/ladies-3.jpg",
         slot: "right",
       },
@@ -151,37 +155,38 @@ const BELT_CATEGORIES: BeltCategorySection[] = [
   {
     index: "(04)",
     id: "fashion-belts",
+    categoryHref: "/products/artisan-fashion",
     headingLines: ["ARTISAN &", "FASHION."],
     bgClass: "bg-[#F8F7F4]",
     summary:
       "Statement seasonal pieces—including hand-stitched Argentine polo weaves, dual-tone reversible twist belts, embossed textures, and canvas-leather hybrids.",
     thickness: "3.2mm – 4.0mm Custom",
-    moq: "200 pcs / colourway",
+    moq: "500 trial / 1,000 bulk",
     cards: [
       {
         id: "fashion-1",
         title: "Argentine Polo Weave",
-        code: "SSI-FS-01",
+        code: "SS-FNB-102",
         spec: "35mm • Hand-Loomed Thread • Havana Hide",
-        slug: "polo-belts",
+        slug: "products/artisan-fashion",
         image: "/lookbook/fashion-1.jpg",
         slot: "left",
       },
       {
         id: "fashion-2",
         title: "Dual-Tone Twist Reversible",
-        code: "SSI-FS-04",
+        code: "SS-FNB-110",
         spec: "35mm • Black / Tan Reversible • Swivel Buckle",
-        slug: "reversible-belts",
+        slug: "products/artisan-fashion",
         image: "/lookbook/fashion-2.jpg",
         slot: "mid",
       },
       {
         id: "fashion-3",
         title: "Embossed & Braided Statement",
-        code: "SSI-FS-07",
+        code: "SS-FNB-120",
         spec: "38mm • Custom Pattern Roll • Signature Hardware",
-        slug: "western-belts",
+        slug: "products/artisan-fashion",
         image: "/lookbook/fashion-3.jpg",
         slot: "right",
       },
@@ -230,7 +235,12 @@ export default function ProductsLookbook() {
       className={`bg-white text-neutral-900 overflow-hidden relative select-none ${
         cursorVisible ? "cursor-none" : ""
       }`}
+      itemScope
+      itemType="https://schema.org/CollectionPage"
     >
+      <meta itemProp="name" content="SS International Leather Belt Lookbook" />
+      <meta itemProp="url" content="https://www.ssileather.com/products" />
+
       {/* Enlarged Magnetic "View ↗" Circle Cursor */}
       <div
         ref={cursorRef}
@@ -245,7 +255,7 @@ export default function ProductsLookbook() {
         </span>
       </div>
 
-      {/* Banox-Style Lookbook Search & Category Filter Bar */}
+      {/* Editorial Lookbook Search & Category Filter Bar */}
       <div className="pt-28 sm:pt-32 pb-6 border-b border-neutral-200 bg-white sticky top-0 z-30">
         <div className="max-w-[1560px] mx-auto px-6 sm:px-8 md:px-12 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           {/* Search Input */}
@@ -258,8 +268,9 @@ export default function ProductsLookbook() {
             </span>
             <input
               type="search"
+              maxLength={60}
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => setSearchQuery(e.target.value.replace(/[<>]/g, ""))}
               placeholder="Search formal, casual, ladies, fashion belts..."
               aria-label="Search leather belt categories and styles"
               className="w-full pl-6 pr-4 py-2 bg-transparent text-xs sm:text-sm font-sans text-neutral-900 placeholder:text-neutral-400 focus:outline-none border-b border-transparent focus:border-neutral-900 transition-colors"
@@ -340,9 +351,10 @@ export default function ProductsLookbook() {
 /**
  * Individual Category Section with:
  * - Side-aligned index number (01), (02), (03), (04)
- * - Tight Banox-style 3-card editorial cluster overlapping the headline
+ * - Tight 3-card editorial cluster overlapping the headline
  * - Multi-box dynamic clip-path white text inversion across ALL 3 overlapping images
  * - Cursor opposite float + ScrollTrigger parallax
+ * - Explore CTA linked directly to dedicated category page
  */
 function CategoryEditorialSection({
   category,
@@ -508,7 +520,7 @@ function CategoryEditorialSection({
       aria-labelledby={`${category.id}-title`}
     >
       <div className="max-w-[1560px] mx-auto px-6 sm:px-8 md:px-12 relative">
-        {/* Tight Banox 3-Image Layered Editorial Stage */}
+        {/* Tight 3-Image Layered Editorial Stage */}
         <div
           ref={stageRef}
           className="relative min-h-[460px] sm:min-h-[580px] md:min-h-[640px] lg:min-h-[700px] mb-10 sm:mb-12"
@@ -529,12 +541,13 @@ function CategoryEditorialSection({
             onMouseLeave={() => onHoverChange(false)}
             className="absolute left-[4%] sm:left-[8%] top-[23%] sm:top-[22%] w-[45%] sm:w-[24%] md:w-[22.5%] z-20 cursor-none group transition-transform will-change-transform"
           >
-            <TransitionLink href={`/${leftCard.slug}`} className="block">
+            <TransitionLink href={category.categoryHref} className="block">
               <div className="relative aspect-[3/3.65] rounded-sm overflow-hidden bg-neutral-200 shadow-lg">
                 <Image
                   src={leftCard.image}
                   alt={`${leftCard.title} — ${leftCard.spec}`}
                   fill
+                  loading="lazy"
                   sizes="(max-width: 768px) 45vw, 23vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
@@ -557,12 +570,13 @@ function CategoryEditorialSection({
             onMouseLeave={() => onHoverChange(false)}
             className="hidden sm:block absolute left-[34%] md:left-[33%] top-[27%] md:top-[28%] w-[24%] md:w-[22%] z-20 cursor-none group transition-transform will-change-transform"
           >
-            <TransitionLink href={`/${midCard.slug}`} className="block">
+            <TransitionLink href={category.categoryHref} className="block">
               <div className="relative aspect-[3/3.55] rounded-sm overflow-hidden bg-neutral-200 shadow-lg">
                 <Image
                   src={midCard.image}
                   alt={`${midCard.title} — ${midCard.spec}`}
                   fill
+                  loading="lazy"
                   sizes="23vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
@@ -585,12 +599,13 @@ function CategoryEditorialSection({
             onMouseLeave={() => onHoverChange(false)}
             className="absolute right-[2%] sm:right-[6%] md:right-[8%] top-0 w-[47%] sm:w-[34%] md:w-[33%] lg:w-[32%] z-20 cursor-none group transition-transform will-change-transform"
           >
-            <TransitionLink href={`/${rightCard.slug}`} className="block">
+            <TransitionLink href={category.categoryHref} className="block">
               <div className="relative aspect-[3/3.9] rounded-sm overflow-hidden bg-neutral-900 shadow-xl">
                 <Image
                   src={rightCard.image}
                   alt={`${rightCard.title} — ${rightCard.spec}`}
                   fill
+                  loading="lazy"
                   sizes="(max-width: 768px) 48vw, 33vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
@@ -647,7 +662,7 @@ function CategoryEditorialSection({
             </div>
 
             <TransitionLink
-              href={`/${category.cards[0].slug}`}
+              href={category.categoryHref}
               className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-neutral-950 border-b border-neutral-950 pb-1 hover:gap-3 transition-all"
             >
               <span>Explore {category.headingLines.join(" ").replace(".", "")}</span>
