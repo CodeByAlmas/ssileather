@@ -10,9 +10,8 @@ import { SITE } from "@/lib/site";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const FACILITY_EXTERIOR_IMAGE = "/editorial/facade.jpg";
-const KANPUR_MAPS_URL =
-  "https://www.google.com/maps/search/?api=1&query=SS+International+Kanpur+Uttar+Pradesh+India";
+const FACILITY_EXTERIOR_IMAGE = "/editorial/office-studio.jpg";
+const KANPUR_MAPS_URL = "https://maps.app.goo.gl/W1YgVRnovcKWX3556";
 
 interface ContactPerson {
   role: string;
@@ -21,6 +20,7 @@ interface ContactPerson {
   primaryHref: string;
   secondaryLabel?: string;
   secondaryHref?: string;
+  linkedinHref?: string;
   description: string;
 }
 
@@ -32,6 +32,8 @@ const CONTACT_CHANNELS: ContactPerson[] = [
     primaryHref: "tel:+918081324540",
     secondaryLabel: "maaz@ssileather.com",
     secondaryHref: "mailto:maaz@ssileather.com",
+    linkedinHref:
+      "https://www.linkedin.com/in/maazrashid?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
     description:
       "Discuss seasonal belt collections, private-label development, pricing programmes, and FOB / CIF export terms.",
   },
@@ -42,6 +44,8 @@ const CONTACT_CHANNELS: ContactPerson[] = [
     primaryHref: "tel:+919839185596",
     secondaryLabel: "abdullah@ssileather.com",
     secondaryHref: "mailto:abdullah@ssileather.com",
+    linkedinHref:
+      "https://www.linkedin.com/in/abdullah-khan-7bb150159?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
     description:
       "Coordinate hide specifications, thickness calibration, sampling timelines, and bulk production schedules in Kanpur.",
   },
@@ -213,14 +217,36 @@ export default function ContactShowcase() {
                   </a>
 
                   {channel.secondaryLabel && channel.secondaryHref && (
-                    <a
-                      href={channel.secondaryHref}
-                      target={channel.secondaryHref.startsWith("http") ? "_blank" : undefined}
-                      rel={channel.secondaryHref.startsWith("http") ? "noopener noreferrer" : undefined}
-                      className="mt-2.5 inline-block font-mono text-[11px] uppercase tracking-wider text-neutral-500 hover:text-neutral-950 transition-colors"
-                    >
-                      {channel.secondaryLabel}
-                    </a>
+                    <div className="mt-2.5 flex flex-col items-start gap-2">
+                      <a
+                        href={channel.secondaryHref}
+                        target={channel.secondaryHref.startsWith("http") ? "_blank" : undefined}
+                        rel={channel.secondaryHref.startsWith("http") ? "noopener noreferrer" : undefined}
+                        className="inline-block font-mono text-[11px] uppercase tracking-wider text-neutral-500 hover:text-neutral-950 transition-colors"
+                      >
+                        {channel.secondaryLabel}
+                      </a>
+
+                      {channel.linkedinHref && (
+                        <a
+                          href={channel.linkedinHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${channel.name} on LinkedIn`}
+                          className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider font-semibold text-neutral-800 border-b border-neutral-300 pb-0.5 hover:border-neutral-950 hover:text-neutral-950 transition-colors"
+                        >
+                          <svg
+                            viewBox="0 0 24 24"
+                            className="w-3.5 h-3.5 fill-current shrink-0"
+                            aria-hidden="true"
+                          >
+                            <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+                          </svg>
+                          <span>LinkedIn</span>
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      )}
+                    </div>
                   )}
                 </div>
 
@@ -299,7 +325,7 @@ export default function ContactShowcase() {
       </section>
 
       {/* ========================================================
-          3. VISIT SSI / KANPUR, INDIA (Facility Exterior Split)
+          3. VISIT SSI / KANPUR, INDIA (Office Studio Split)
          ======================================================== */}
       <section
         className="py-20 sm:py-28 md:py-32 border-t border-neutral-200 bg-[#F8F7F4]"
@@ -360,7 +386,7 @@ export default function ContactShowcase() {
             </div>
           </div>
 
-          {/* Right Column: Facility Exterior Visual + Map Badge */}
+          {/* Right Column: Office Studio Visual + Map Badge */}
           <div className="lg:col-span-7">
             <a
               href={KANPUR_MAPS_URL}
@@ -372,7 +398,7 @@ export default function ContactShowcase() {
             >
               <Image
                 src={FACILITY_EXTERIOR_IMAGE}
-                alt="SS International leather manufacturing facility in Kanpur, India"
+                alt="SS International leather belt showroom and office studio in Kanpur, India"
                 fill
                 loading="lazy"
                 sizes="(max-width: 1024px) 100vw, 58vw"

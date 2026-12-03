@@ -11,68 +11,94 @@ interface CertificateDoc {
   number: string;
   badge: string;
   title: string;
+  certificateNo: string;
   issuer: string;
   standardCode: string;
   scope: string;
   validity: string;
-  image: string;
+  imageUrl: string;
   summary: string;
 }
 
 const CERTIFICATES: CertificateDoc[] = [
   {
-    id: "eu-reach",
+    id: "iso-9001",
     number: "01",
-    badge: "EU REACH",
-    title: "EU REACH Chemical Compliance Declaration & Lab Report",
-    issuer: "Accredited Third-Party Testing Laboratory (SGS / Intertek / TÜV)",
-    standardCode: "EC No. 1907/2006 (SVHC, Chromium VI, Azo Dyes, Formaldehyde)",
-    scope: "Full-grain, vegetable-tanned, buff & split hides, dyes, and edge finishes",
-    validity: "Batch-verified per export order",
-    image: "/certificates/reach-certificate.jpg",
+    badge: "ISO 9001:2015",
+    title: "ISO 9001:2015 Quality Management System Certificate",
+    certificateNo: "SR/5236298/2026",
+    issuer: "Star Certifications UK (Accredited by AB-CB)",
+    standardCode: "ISO 9001:2015 — Quality Management Systems",
+    scope: "Manufacturer of Leather Products (K.D.A Colony, MIG 86, Jajmau, Kanpur)",
+    validity: "Valid: 03 Dec 2026 – 02 Dec 2029",
+    imageUrl: "/certificates/iso-9001.jpg",
     summary:
-      "Confirms that all leathers, tanning agents, pigments, and adhesives used in SS International belt production comply with European Union REACH restricted substance thresholds.",
+      "Formally certifies that S.S. International operates an internationally audited Quality Management System covering raw hide grading, strap calibration, stitching, hardware assembly, and export quality control.",
   },
   {
-    id: "en-1811-nickel",
+    id: "iso-14001",
     number: "02",
-    badge: "EN 1811",
-    title: "Nickel-Free & Lead-Safe Hardware Metallurgy Certificate",
-    issuer: "Export Hardware Metallurgy & Plating Audit",
-    standardCode: "EN 1811:2011+A1:2015 & CPSIA Lead-Safe Norms",
-    scope: "Solid brass, zinc-alloy buckles, D-rings, rivets & keeper fittings",
-    validity: "Verified per hardware lot",
-    image: "/certificates/nickel-free-report.jpg",
+    badge: "ISO 14001:2015",
+    title: "ISO 14001:2015 Environmental Management System Certificate",
+    certificateNo: "ICI/1154368/26",
+    issuer: "International Certification & Inspection UK (ICI UK)",
+    standardCode: "ISO 14001:2015 — Environmental Management Systems",
+    scope: "Manufacturer of Leather Products (K.D.A Colony, MIG 86, Jajmau, Kanpur)",
+    validity: "Valid: 03 Dec 2026 – 02 Dec 2029",
+    imageUrl: "/certificates/iso-14001.jpg",
     summary:
-      "Certifies nickel-release compliance and corrosion-resistant surface plating for skin-contact belt buckles supplied to European, UK, and North American brands.",
+      "Verifies environmentally responsible leather manufacturing practices, waste reduction discipline, and sustainable resource management at our Kanpur production facility.",
   },
   {
-    id: "export-registration",
+    id: "msme-zed-bronze",
     number: "03",
-    badge: "CLE / IEC",
-    title: "Council for Leather Exports (CLE) & Export Registration",
-    issuer: "Government of India — Ministry of Commerce & Industry",
-    standardCode: "Registered Leather Goods Manufacturer & Exporter (Kanpur)",
-    scope: "Leather belts, fashion straps & leather accessories",
-    validity: "Active Member — Est. 2009",
-    image: "/certificates/export-registration.jpg",
+    badge: "ZED BRONZE",
+    title: "MSME Sustainable (ZED) Bronze Certification",
+    certificateNo: "28082025_574429 (Udyam: UDYAM-UP-43-0156573)",
+    issuer: "Ministry of Micro, Small & Medium Enterprises, Government of India",
+    standardCode: "MSME Sustainable (ZED) Certification Scheme — Zero Defect Zero Effect",
+    scope: "NIC 15 — Manufacture of Leather and Related Products (Jajmau, Kanpur)",
+    validity: "Issued: 28 Aug 2025 (Valid for 3 Years)",
+    imageUrl: "/certificates/zed-bronze.jpg",
     summary:
-      "Official export registration verifying SS International as an established Kanpur leather belt manufacturer eligible for global FOB and CIF shipments.",
+      "Awarded by the Government of India under the Zero Defect Zero Effect (ZED) scheme, recognising consistent product quality discipline and minimal environmental footprint.",
   },
   {
-    id: "batch-qc",
+    id: "udyam-registration",
     number: "04",
-    badge: "100% QC",
-    title: "Pre-Shipment Inspection & Red-Seal Benchmark Protocol",
-    issuer: "SS International Quality Assurance Lab — Kanpur",
-    standardCode: "AQL 2.5 Export Inspection & Gauge Calibration (3.0mm–4.2mm)",
-    scope: "Incoming hide grading, in-line stitching & final carton audit",
-    validity: "Issued with every bulk shipment",
-    image: "/certificates/qc-inspection-certificate.jpg",
+    badge: "GOVT. MSME",
+    title: "Udyam Registration Certificate — Ministry of MSME",
+    certificateNo: "UDYAM-UP-43-0156573",
+    issuer: "Government of India — Ministry of Micro, Small & Medium Enterprises",
+    standardCode: "NIC 1511 / 15113 — Tanning, Dressing & Finishing of Leather & Leather Products",
+    scope: "Manufacturing Enterprise — KDA Colony, Jajmau, Kanpur Nagar, UP 208010",
+    validity: "Registered Enterprise (Commenced 2015)",
+    imageUrl: "/certificates/udyam-registration.jpg",
     summary:
-      "Documents piece-by-piece sizing accuracy, buckle torque testing, colour-fastness rub checks, and packaging compliance against your approved pre-production sample.",
+      "Official Government of India manufacturing registration verifying SS International's legal industrial standing in Kanpur Nagar for leather tanning, finishing, and belt manufacturing.",
   },
 ];
+
+const COMPLIANCE_STANDARDS = [
+  {
+    name: "EU REACH Compliant",
+    badge: "EC No. 1907/2006",
+    logo: "/certifications/reach-compliant.png",
+    width: 120,
+    height: 96,
+    description:
+      "All hides, dyes, tanning agents, and edge finishes conform to European Union REACH restricted-substance limits (SVHC, Chromium VI, Azo dyes, Formaldehyde). Batch lab test reports are arranged on buyer request.",
+  },
+  {
+    name: "Leather Working Group (LWG) Aligned",
+    badge: "Responsible Tannery Sourcing",
+    logo: "/certifications/lwg-logo.png",
+    width: 156,
+    height: 84,
+    description:
+      "Finished and crust leathers are sourced from LWG-audited partner tanneries in Kanpur to ensure traceable hide origin, water-treatment accountability, and ethical leather processing.",
+  },
+] as const;
 
 export default function CertificatesShowcase() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -131,7 +157,7 @@ export default function CertificatesShowcase() {
           </nav>
 
           <span className="cert-reveal font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-neutral-500 block mb-4 font-medium">
-            COMPLIANCE &amp; VERIFICATION // KANPUR, INDIA
+            VERIFIED CREDENTIALS // JAJMAU, KANPUR, INDIA
           </span>
 
           <h1
@@ -139,21 +165,21 @@ export default function CertificatesShowcase() {
             className="cert-reveal font-sans font-bold text-4xl sm:text-6xl md:text-7xl lg:text-[6rem] uppercase tracking-[-0.04em] text-neutral-950 leading-[0.93] max-w-5xl"
           >
             CERTIFICATES &amp; <br />
-            TEST REPORTS.
+            COMPLIANCE.
           </h1>
 
           <p className="cert-reveal mt-7 font-sans text-neutral-700 text-base sm:text-lg leading-relaxed max-w-2xl">
-            Every export belt shipment from SS International is backed by REACH chemical screening, nickel-free hardware verification, and documented pre-shipment quality audits.
+            Official ISO 9001:2015, ISO 14001:2015, MSME ZED Bronze, and Government of India Udyam registrations for S.S. International—alongside EU REACH and LWG sourcing standards.
           </p>
         </div>
       </section>
 
       {/* ========================================================
-          2. CERTIFICATES GRID
+          2. OFFICIAL CERTIFICATES GRID (IMAGE DOCUMENTS)
          ======================================================== */}
       <section
         className="py-16 sm:py-24 bg-white"
-        aria-label="Compliance certificates and test reports"
+        aria-label="Official management system and government certificates"
       >
         <div className="max-w-[1560px] mx-auto px-6 sm:px-8 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12">
@@ -168,26 +194,27 @@ export default function CertificatesShowcase() {
                 >
                   <meta itemProp="name" content={cert.title} />
                   <meta itemProp="description" content={cert.summary} />
+                  <meta itemProp="identifier" content={cert.certificateNo} />
 
                   <div>
-                    {/* Certificate Preview Stage */}
+                    {/* Certificate Image Preview Stage */}
                     <button
                       type="button"
                       onClick={() => setSelectedCert(cert)}
-                      className="w-full block relative aspect-[16/10] bg-[#EFEDE8] border-b border-neutral-200 overflow-hidden cursor-zoom-in group text-left"
+                      className="w-full block relative aspect-[4/3] sm:aspect-[16/11] bg-white border-b border-neutral-200 overflow-hidden cursor-zoom-in group text-left"
                       aria-label={`Inspect ${cert.title}`}
                     >
-                      <span className="absolute top-4 left-4 z-10 bg-neutral-950 text-white font-mono text-[10px] uppercase tracking-widest px-3 py-1 rounded-xs">
+                      <span className="absolute top-4 left-4 z-20 bg-neutral-950 text-white font-mono text-[10px] uppercase tracking-widest px-3 py-1 rounded-xs shadow-xs">
                         {cert.number} / {cert.badge}
                       </span>
 
-                      <span className="absolute top-4 right-4 z-10 bg-white/90 border border-neutral-200 text-neutral-900 font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-xs">
-                        Inspect ↗
+                      <span className="absolute top-4 right-4 z-20 bg-white/95 border border-neutral-200 text-neutral-900 font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-xs shadow-xs">
+                        Full View ↗
                       </span>
 
                       {!imgError ? (
                         <Image
-                          src={cert.image}
+                          src={cert.imageUrl}
                           alt={cert.title}
                           fill
                           loading="lazy"
@@ -198,10 +225,10 @@ export default function CertificatesShowcase() {
                               [cert.id]: true,
                             }))
                           }
-                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                          className="object-contain p-3 sm:p-4 bg-white transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                         />
                       ) : (
-                        <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center">
+                        <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-[#EFEDE8]">
                           <div className="border-2 border-neutral-900 px-5 py-2.5 font-mono text-sm font-bold tracking-[0.2em] text-neutral-950">
                             {cert.badge}
                           </div>
@@ -225,6 +252,14 @@ export default function CertificatesShowcase() {
                       <dl className="mt-6 border-t border-neutral-200 divide-y divide-neutral-200 text-xs">
                         <div className="py-3 grid grid-cols-12 gap-3">
                           <dt className="col-span-4 font-mono uppercase tracking-wider text-neutral-400">
+                            Cert / Reg No.
+                          </dt>
+                          <dd className="col-span-8 font-mono font-semibold text-neutral-950 break-all">
+                            {cert.certificateNo}
+                          </dd>
+                        </div>
+                        <div className="py-3 grid grid-cols-12 gap-3">
+                          <dt className="col-span-4 font-mono uppercase tracking-wider text-neutral-400">
                             Standard
                           </dt>
                           <dd className="col-span-8 font-sans font-medium text-neutral-900">
@@ -241,7 +276,7 @@ export default function CertificatesShowcase() {
                         </div>
                         <div className="py-3 grid grid-cols-12 gap-3">
                           <dt className="col-span-4 font-mono uppercase tracking-wider text-neutral-400">
-                            Coverage
+                            Scope &amp; Site
                           </dt>
                           <dd className="col-span-8 font-sans text-neutral-700">
                             {cert.scope}
@@ -252,22 +287,78 @@ export default function CertificatesShowcase() {
                   </div>
 
                   {/* Card Footer */}
-                  <div className="px-6 sm:px-8 pb-6 pt-3 border-t border-neutral-200/80 flex items-center justify-between gap-4">
+                  <div className="px-6 sm:px-8 pb-6 pt-3 border-t border-neutral-200/80 flex flex-wrap items-center justify-between gap-4">
                     <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-500">
                       {cert.validity}
                     </span>
 
-                    <TransitionLink
-                      href={`/contact?style=${encodeURIComponent(cert.badge)}#collection-brief`}
-                      className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider font-semibold text-neutral-950 border-b border-neutral-950 pb-0.5 hover:opacity-70 transition-opacity"
-                    >
-                      <span>Request PDF Copy</span>
-                      <span aria-hidden="true">↗</span>
-                    </TransitionLink>
+                    <div className="flex items-center gap-5">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedCert(cert)}
+                        className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider font-semibold text-neutral-950 border-b border-neutral-950 pb-0.5 hover:opacity-70 transition-opacity cursor-pointer"
+                      >
+                        <span>Inspect Certificate</span>
+                        <span aria-hidden="true">↗</span>
+                      </button>
+
+                      <TransitionLink
+                        href={`/contact?style=${encodeURIComponent(cert.badge)}#collection-brief`}
+                        className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-neutral-600 hover:text-neutral-950 transition-colors"
+                      >
+                        <span>Verify ↗</span>
+                      </TransitionLink>
+                    </div>
                   </div>
                 </article>
               );
             })}
+          </div>
+
+          {/* ========================================================
+              MATERIAL & SOURCING COMPLIANCE LOGOS (EU REACH & LWG)
+             ======================================================== */}
+          <div className="mt-16 sm:mt-20 pt-14 border-t border-neutral-200">
+            <div className="max-w-2xl mb-10">
+              <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-neutral-500 block mb-2.5 font-medium">
+                MATERIAL &amp; TANNERY COMPLIANCE STANDARDS
+              </span>
+              <h2 className="font-sans font-bold text-2xl sm:text-4xl uppercase tracking-[-0.03em] text-neutral-950 leading-tight">
+                EU REACH &amp; LWG SOURCING PROTOCOLS.
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+              {COMPLIANCE_STANDARDS.map((item) => (
+                <div
+                  key={item.name}
+                  className="bg-[#F8F7F4] border border-neutral-200 rounded-md p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center gap-6"
+                >
+                  <div className="w-28 h-24 shrink-0 bg-white border border-neutral-200 rounded-sm flex items-center justify-center p-3">
+                    <Image
+                      src={item.logo}
+                      alt={item.name}
+                      width={item.width}
+                      height={item.height}
+                      loading="lazy"
+                      className="max-h-16 w-auto object-contain select-none"
+                    />
+                  </div>
+
+                  <div>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-neutral-500 block font-medium">
+                      {item.badge}
+                    </span>
+                    <h3 className="mt-1 font-sans font-bold text-lg sm:text-xl text-neutral-950 tracking-tight">
+                      {item.name}
+                    </h3>
+                    <p className="mt-2 font-sans text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -293,7 +384,7 @@ export default function CertificatesShowcase() {
               >
                 {SITE.email}
               </a>{" "}
-              for full compliance dossiers and accredited test certificates.
+              for order-specific REACH lab testing and vendor onboarding dossiers.
             </p>
           </div>
 
@@ -318,7 +409,7 @@ export default function CertificatesShowcase() {
       </section>
 
       {/* ========================================================
-          4. CERTIFICATE LIGHTBOX MODAL
+          4. CERTIFICATE FULL-SCREEN MODAL
          ======================================================== */}
       {selectedCert && (
         <div
@@ -329,17 +420,17 @@ export default function CertificatesShowcase() {
           onClick={() => setSelectedCert(null)}
         >
           <div
-            className="bg-white text-neutral-900 rounded-md max-w-3xl w-full overflow-hidden shadow-2xl p-6 sm:p-8 space-y-6"
+            className="bg-white text-neutral-900 rounded-md max-w-4xl w-full overflow-hidden shadow-2xl p-5 sm:p-8 space-y-5"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4 border-b border-neutral-200 pb-4">
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500 block">
-                  {selectedCert.badge} // {selectedCert.validity}
+                  {selectedCert.badge} // {selectedCert.certificateNo}
                 </span>
                 <h3
                   id="modal-cert-title"
-                  className="mt-1 font-sans font-bold text-xl sm:text-2xl text-neutral-950"
+                  className="mt-1 font-sans font-bold text-lg sm:text-2xl text-neutral-950"
                 >
                   {selectedCert.title}
                 </h3>
@@ -354,14 +445,14 @@ export default function CertificatesShowcase() {
               </button>
             </div>
 
-            <div className="relative aspect-[16/10] w-full bg-[#EFEDE8] rounded-sm overflow-hidden border border-neutral-200">
+            <div className="relative h-[55vh] sm:h-[65vh] w-full bg-[#EFEDE8] rounded-sm overflow-hidden border border-neutral-200">
               {!failedImages[selectedCert.id] ? (
                 <Image
-                  src={selectedCert.image}
+                  src={selectedCert.imageUrl}
                   alt={selectedCert.title}
                   fill
-                  sizes="(max-width: 768px) 95vw, 760px"
-                  className="object-contain"
+                  sizes="(max-width: 768px) 95vw, 880px"
+                  className="object-contain p-2 sm:p-3 bg-white"
                 />
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center">
@@ -371,24 +462,23 @@ export default function CertificatesShowcase() {
                   <p className="mt-4 font-sans text-sm text-neutral-700 max-w-md">
                     {selectedCert.standardCode}
                   </p>
-                  <p className="mt-2 font-mono text-xs text-neutral-500">
-                    {selectedCert.issuer}
-                  </p>
                 </div>
               )}
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-              <p className="font-sans text-xs sm:text-sm text-neutral-600 max-w-lg">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+              <p className="font-sans text-xs sm:text-sm text-neutral-600 max-w-xl">
                 {selectedCert.summary}
               </p>
-              <TransitionLink
-                href="/contact"
+              <a
+                href={selectedCert.imageUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 bg-neutral-950 text-white font-mono text-xs uppercase tracking-widest px-6 py-3.5 rounded-sm hover:bg-neutral-800 transition-colors shrink-0"
               >
-                <span>Request Official Copy</span>
+                <span>Open Full Image</span>
                 <span aria-hidden="true">↗</span>
-              </TransitionLink>
+              </a>
             </div>
           </div>
         </div>

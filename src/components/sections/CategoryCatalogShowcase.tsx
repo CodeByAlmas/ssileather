@@ -18,7 +18,6 @@ interface Props {
 export default function CategoryCatalogShowcase({ category, items }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [searchCode, setSearchCode] = useState("");
-  const [selectedBelt, setSelectedBelt] = useState<BeltItem | null>(null);
 
   const filteredItems = searchCode.trim()
     ? items.filter((item) =>
@@ -40,14 +39,6 @@ export default function CategoryCatalogShowcase({ category, items }: Props) {
 
     return () => ctx.revert();
   }, [category.slug]);
-
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedBelt(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
 
   return (
     <div
@@ -164,7 +155,7 @@ export default function CategoryCatalogShowcase({ category, items }: Props) {
       </section>
 
       {/* ========================================================
-          2. CLEAN EDITORIAL BELT CARDS (Full Image + Code Below)
+          2. CLEAN EDITORIAL BELT CARDS (Hover Zoom + Code Below, No Popup)
          ======================================================== */}
       <section
         className="py-16 sm:py-24 bg-white"
@@ -189,7 +180,7 @@ export default function CategoryCatalogShowcase({ category, items }: Props) {
               {filteredItems.map((belt, index) => (
                 <article
                   key={belt.code}
-                  className="group flex flex-col"
+                  className="group flex flex-col select-none"
                   itemScope
                   itemType="https://schema.org/Product"
                 >
@@ -199,13 +190,8 @@ export default function CategoryCatalogShowcase({ category, items }: Props) {
                   <meta itemProp="category" content={belt.categoryTitle} />
                   <meta itemProp="description" content={belt.leatherSpec} />
 
-                  {/* Full-Bleed Image Card */}
-                  <button
-                    type="button"
-                    onClick={() => setSelectedBelt(belt)}
-                    className="w-full block relative aspect-square rounded-sm overflow-hidden bg-[#EFEDE8] shadow-sm cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950"
-                    aria-label={`View ${belt.code} specifications`}
-                  >
+                  {/* Full-Bleed Image Card with Smooth Hover Zoom */}
+                  <div className="w-full block relative aspect-square rounded-sm overflow-hidden bg-[#EFEDE8] shadow-sm">
                     <Image
                       src={belt.image}
                       alt={`${belt.code} — ${belt.categoryTitle} Genuine Leather Belt by SS International`}
@@ -215,7 +201,7 @@ export default function CategoryCatalogShowcase({ category, items }: Props) {
                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
-                  </button>
+                  </div>
 
                   {/* Minimal Article Code Below Card */}
                   <h2 className="mt-3 font-mono text-xs sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-neutral-950">
@@ -265,106 +251,6 @@ export default function CategoryCatalogShowcase({ category, items }: Props) {
           </div>
         </div>
       </section>
-
-      {/* ========================================================
-          4. QUICK-VIEW SPECIFICATION LIGHTBOX MODAL
-         ======================================================== */}
-      {selectedBelt && (
-        <div
-          className="fixed inset-0 z-[120] bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="modal-belt-code"
-          onClick={() => setSelectedBelt(null)}
-        >
-          <div
-            className="bg-white text-neutral-900 rounded-md max-w-3xl w-full overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-12"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Large Full-Bleed Product Preview */}
-            <div className="md:col-span-6 bg-[#EFEDE8] relative min-h-[280px] sm:min-h-[380px]">
-              <Image
-                src={selectedBelt.image}
-                alt={selectedBelt.name}
-                fill
-                sizes="(max-width: 768px) 90vw, 450px"
-                className="object-cover"
-              />
-            </div>
-
-            {/* Specifications & Inquiry Link */}
-            <div className="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between gap-4">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500">
-                    {selectedBelt.categoryTitle}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedBelt(null)}
-                    className="font-mono text-lg text-neutral-500 hover:text-neutral-950 cursor-pointer leading-none"
-                    aria-label="Close modal"
-                  >
-                    &times;
-                  </button>
-                </div>
-
-                <h3
-                  id="modal-belt-code"
-                  className="mt-2 font-sans font-bold text-3xl text-neutral-950 tracking-tight"
-                >
-                  {selectedBelt.code}
-                </h3>
-
-                <dl className="mt-6 border-t border-neutral-200 divide-y divide-neutral-200 text-xs sm:text-sm">
-                  <div className="py-3">
-                    <dt className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">
-                      Leather Specification
-                    </dt>
-                    <dd className="mt-1 font-sans text-neutral-900 font-medium">
-                      {selectedBelt.leatherSpec}
-                    </dd>
-                  </div>
-                  <div className="py-3">
-                    <dt className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">
-                      Strap Width &amp; Gauge
-                    </dt>
-                    <dd className="mt-1 font-sans text-neutral-900 font-medium">
-                      {selectedBelt.widthSpec} (3.2mm–4.0mm calibrated)
-                    </dd>
-                  </div>
-                  <div className="py-3">
-                    <dt className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">
-                      Hardware &amp; Compliance
-                    </dt>
-                    <dd className="mt-1 font-sans text-neutral-900 font-medium">
-                      {selectedBelt.finishSpec} &bull; EU REACH Compliant
-                    </dd>
-                  </div>
-                  <div className="py-3">
-                    <dt className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">
-                      MOQ &amp; Lead Time
-                    </dt>
-                    <dd className="mt-1 font-sans text-neutral-900 font-medium">
-                      500 pcs Trial / 1,000 pcs Bulk &bull; Samples in 1–2 Weeks
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-
-              <div className="mt-6 pt-4">
-                <TransitionLink
-                  href={`/contact?style=${encodeURIComponent(selectedBelt.code)}#collection-brief`}
-                  className="w-full inline-flex items-center justify-between bg-neutral-950 text-white font-mono text-xs uppercase tracking-widest px-6 py-3.5 rounded-sm hover:bg-neutral-800 transition-colors"
-                >
-                  <span>Inquire About {selectedBelt.code}</span>
-                  <span aria-hidden="true">↗</span>
-                </TransitionLink>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

@@ -24,7 +24,7 @@ const EDITORIAL_IMAGES = {
   solarRoof: "/editorial/solar-roof.jpg",
 };
 
-// Apni 5 certification images public/certifications/ folder me in naamon se save karein
+// Apni 6 certification images public/certifications/ folder me in naamon se save karein
 const CERTIFICATIONS = [
   {
     name: "EU REACH Compliant",
@@ -37,6 +37,13 @@ const CERTIFICATIONS = [
     name: "ISO 9001 Certified",
     label: "ISO 9001 Quality Management System",
     src: "/certifications/iso-9001.png",
+    width: 112,
+    height: 112,
+  },
+  {
+    name: "ISO 14001 Certified",
+    label: "ISO 14001 Environmental Management",
+    src: "/certifications/iso-14001.png",
     width: 112,
     height: 112,
   },
@@ -158,10 +165,100 @@ export default function FeatureStack() {
       s4White.style.clipPath = buildMultiBoxPolygon(s4Stage, [s4Left, s4Right]);
     }
 
-    // Parallax (sm+ desktop/tablet) & Count-Up ScrollTrigger Context
+    // Parallax & Count-Up ScrollTrigger Context
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
+      // Gentle mobile parallax so staggered images never collide on small screens
+      mm.add("(max-width: 639px)", () => {
+        if (s2Left && s2Right && s2Stage) {
+          gsap.to(s2Left, {
+            y: -10,
+            ease: "none",
+            scrollTrigger: {
+              trigger: s2Stage,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1.1,
+              onUpdate: updateS2ClipMask,
+            },
+          });
+          gsap.to(s2Right, {
+            y: -16,
+            ease: "none",
+            scrollTrigger: {
+              trigger: s2Stage,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1.3,
+              onUpdate: updateS2ClipMask,
+            },
+          });
+        }
+
+        if (s3Stage && s3TopRight && s3BottomLeft && s3BottomMid) {
+          gsap.to(s3TopRight, {
+            y: -14,
+            ease: "none",
+            scrollTrigger: {
+              trigger: s3Stage,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1.2,
+              onUpdate: updateS3ClipMask,
+            },
+          });
+          gsap.to(s3BottomLeft, {
+            y: -10,
+            ease: "none",
+            scrollTrigger: {
+              trigger: s3Stage,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1.1,
+              onUpdate: updateS3ClipMask,
+            },
+          });
+          gsap.to(s3BottomMid, {
+            y: -8,
+            ease: "none",
+            scrollTrigger: {
+              trigger: s3Stage,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1.2,
+              onUpdate: updateS3ClipMask,
+            },
+          });
+        }
+
+        if (s4Left && s4Right && s4Stage) {
+          gsap.to(s4Left, {
+            y: -10,
+            ease: "none",
+            scrollTrigger: {
+              trigger: s4Stage,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1.1,
+              onUpdate: updateS4ClipMask,
+            },
+          });
+          gsap.to(s4Right, {
+            y: -16,
+            ease: "none",
+            scrollTrigger: {
+              trigger: s4Stage,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1.3,
+              onUpdate: updateS4ClipMask,
+            },
+          });
+        }
+      });
+
+      // Full Desktop & Tablet Parallax
       mm.add("(min-width: 640px)", () => {
         if (s2Left && s2Right && s2Stage) {
           gsap.to(s2Left, {
@@ -418,11 +515,11 @@ export default function FeatureStack() {
 
   // Balanced editorial weight + exact width to intersect right & lower images cleanly
   const editorialHeadingClass =
-    "font-sans font-bold text-[2.35rem] sm:text-6xl md:text-[6.5rem] lg:text-[8.5rem] xl:text-[9.25rem] tracking-[-0.04em] uppercase leading-[0.9] sm:leading-[0.88]";
+    "font-sans font-bold text-[1.95rem] xs:text-[2.15rem] sm:text-6xl md:text-[6.5rem] lg:text-[8.5rem] xl:text-[9.25rem] tracking-[-0.04em] uppercase leading-[0.88]";
 
-  // Side-aligned section index badge matching editorial layout
+  // Side-aligned section index badge matching Banox editorial layout
   const indexBadgeClass =
-    "font-mono text-xs sm:text-sm tracking-widest font-medium pt-1.5 sm:pt-2.5 md:pt-4 shrink-0 select-none";
+    "font-mono text-[11px] sm:text-sm tracking-widest font-medium pt-1 sm:pt-2.5 md:pt-4 shrink-0 select-none";
 
   return (
     <div
@@ -454,13 +551,13 @@ export default function FeatureStack() {
         aria-labelledby="sketch-statement-title"
       >
         <div className="max-w-[1560px] mx-auto px-5 sm:px-8 md:px-12 relative">
-          {/* Mobile: Clean Stacked/2-Col Grid | sm+: Layered Editorial Stage */}
+          {/* Staggered Lookbook-Style Editorial Stage on Mobile & Desktop */}
           <div
             ref={stage02Ref}
-            className="relative sm:min-h-[580px] md:min-h-[640px] lg:min-h-[700px] mb-8 sm:mb-12"
+            className="relative min-h-[340px] sm:min-h-[580px] md:min-h-[640px] lg:min-h-[700px] mb-6 sm:mb-12"
           >
             {/* Base Static Black Headline with Side Number (02) */}
-            <div className="relative sm:absolute sm:inset-x-0 sm:top-0 z-10 pointer-events-none select-none flex items-start gap-2.5 sm:gap-5 md:gap-7">
+            <div className="absolute inset-x-0 top-1 sm:top-0 z-10 pointer-events-none select-none flex items-start gap-2 sm:gap-5 md:gap-7">
               <span className={`${indexBadgeClass} text-neutral-400`}>(02)</span>
               <h2 id="sketch-statement-title" className={`${editorialHeadingClass} text-neutral-950`}>
                 SKETCH TO <br />
@@ -468,56 +565,53 @@ export default function FeatureStack() {
               </h2>
             </div>
 
-            {/* Responsive Image Wrapper: 2-Column Clean Grid on Mobile, Overlapping Floating Cards on sm+ */}
-            <div className="mt-6 sm:mt-0 grid grid-cols-2 gap-3.5 sm:block">
-              {/* Left Lower Image */}
-              <div
-                ref={s2LeftImgRef}
-                onMouseEnter={() => setCursorVisible(true)}
-                onMouseLeave={() => setCursorVisible(false)}
-                className="relative sm:absolute sm:left-[8%] sm:top-[23%] w-full sm:w-[38%] md:w-[33%] z-20 sm:cursor-none group transition-transform will-change-transform flex flex-col justify-between"
-              >
-                <div className="relative aspect-[4/4.3] sm:aspect-[4/3] rounded-sm overflow-hidden bg-neutral-200 shadow-md sm:shadow-lg">
-                  <Image
-                    src={EDITORIAL_IMAGES.craft}
-                    alt="In-house belt pattern development at SS International Kanpur"
-                    fill
-                    sizes="(max-width: 640px) 46vw, (max-width: 768px) 38vw, 35vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                </div>
-                <p className="mt-2 font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-neutral-500 font-medium leading-snug">
-                  IN-HOUSE DEVELOPMENT &bull; KANPUR, INDIA
-                </p>
+            {/* Left Lower Image (Clean Left Column with Gap Below Heading) */}
+            <div
+              ref={s2LeftImgRef}
+              onMouseEnter={() => setCursorVisible(true)}
+              onMouseLeave={() => setCursorVisible(false)}
+              className="absolute left-0 sm:left-[8%] top-[28%] sm:top-[23%] w-[47%] sm:w-[38%] md:w-[33%] z-20 sm:cursor-none group transition-transform will-change-transform"
+            >
+              <div className="relative aspect-[4/3.4] sm:aspect-[4/3] rounded-sm overflow-hidden bg-neutral-200 shadow-md sm:shadow-lg">
+                <Image
+                  src={EDITORIAL_IMAGES.craft}
+                  alt="In-house belt pattern development at SS International Kanpur"
+                  fill
+                  sizes="(max-width: 640px) 47vw, (max-width: 768px) 38vw, 35vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
               </div>
-
-              {/* Right Tall Image */}
-              <div
-                ref={s2RightImgRef}
-                onMouseEnter={() => setCursorVisible(true)}
-                onMouseLeave={() => setCursorVisible(false)}
-                className="relative sm:absolute sm:right-[6%] md:right-[8%] sm:top-0 w-full sm:w-[40%] md:w-[37%] lg:w-[36%] z-20 sm:cursor-none group transition-transform will-change-transform flex flex-col justify-between"
-              >
-                <div className="relative aspect-[4/4.3] sm:aspect-[3.5/4] rounded-sm overflow-hidden bg-neutral-900 shadow-md sm:shadow-xl">
-                  <Image
-                    src={EDITORIAL_IMAGES.model}
-                    alt="Export-grade leather belts and accessories by SS International"
-                    fill
-                    priority
-                    sizes="(max-width: 640px) 46vw, (max-width: 768px) 40vw, 38vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                </div>
-                <p className="mt-2 font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-neutral-500 sm:text-neutral-400 sm:text-right leading-snug">
-                  Production-Ready Sampling // Global Export
-                </p>
-              </div>
+              <p className="mt-2 font-mono text-[8.5px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-neutral-500 font-medium leading-snug">
+                IN-HOUSE DEVELOPMENT &bull; KANPUR, INDIA
+              </p>
             </div>
 
-            {/* Dynamic Multi-Image Inverted White Text Layer (Desktop/Tablet Only) */}
+            {/* Right Tall Image (Overlaps Right End of Headline) */}
+            <div
+              ref={s2RightImgRef}
+              onMouseEnter={() => setCursorVisible(true)}
+              onMouseLeave={() => setCursorVisible(false)}
+              className="absolute right-0 sm:right-[6%] md:right-[8%] top-0 w-[47%] sm:w-[40%] md:w-[37%] lg:w-[36%] z-20 sm:cursor-none group transition-transform will-change-transform"
+            >
+              <div className="relative aspect-[3.4/4] sm:aspect-[3.5/4] rounded-sm overflow-hidden bg-neutral-900 shadow-lg sm:shadow-xl">
+                <Image
+                  src={EDITORIAL_IMAGES.model}
+                  alt="Export-grade leather belts and accessories by SS International"
+                  fill
+                  priority
+                  sizes="(max-width: 640px) 47vw, (max-width: 768px) 40vw, 38vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+              </div>
+              <p className="mt-2 font-mono text-[8.5px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-neutral-500 sm:text-neutral-400 text-right leading-snug">
+                Production-Ready Sampling // Global Export
+              </p>
+            </div>
+
+            {/* Dynamic Multi-Image Inverted White Text Layer */}
             <div
               ref={s2WhiteTextRef}
-              className="hidden sm:flex absolute inset-x-0 top-0 z-30 pointer-events-none select-none transition-[clip-path] duration-75 ease-out items-start gap-5 md:gap-7"
+              className="absolute inset-x-0 top-1 sm:top-0 z-30 pointer-events-none select-none transition-[clip-path] duration-75 ease-out flex items-start gap-2 sm:gap-5 md:gap-7"
               style={{ clipPath: "polygon(0 0, 0 0, 0 0, 0 0)" }}
               aria-hidden="true"
             >
@@ -532,9 +626,9 @@ export default function FeatureStack() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-7 sm:gap-10 border-t border-neutral-200 pt-8 sm:pt-10">
             <div className="space-y-2">
               <span className="font-mono text-xs text-neutral-400 block font-semibold">01</span>
-              <h3 className="font-bold uppercase text-base sm:text-lg text-neutral-900 tracking-tight">
+              <h4 className="font-bold uppercase text-base sm:text-lg text-neutral-900 tracking-tight">
                 Brief &amp; seasonal development.
-              </h3>
+              </h4>
               <p className="text-neutral-600 text-sm sm:text-[15px] leading-relaxed">
                 Share your hand-drawn concepts, target price points, strap widths, and hardware specifications for private-label or wholesale runs.
               </p>
@@ -542,9 +636,9 @@ export default function FeatureStack() {
 
             <div className="space-y-2">
               <span className="font-mono text-xs text-neutral-400 block font-semibold">02</span>
-              <h3 className="font-bold uppercase text-base sm:text-lg text-neutral-900 tracking-tight">
+              <h4 className="font-bold uppercase text-base sm:text-lg text-neutral-900 tracking-tight">
                 Bespoke silhouettes &amp; craft.
-              </h3>
+              </h4>
               <p className="text-neutral-600 text-sm sm:text-[15px] leading-relaxed">
                 Hand-stitched Polo belts with vibrant threads, clean formal Profile belts, Reversible styles, Western stamped straps, and durable pet collars.
               </p>
@@ -552,9 +646,9 @@ export default function FeatureStack() {
 
             <div className="space-y-2">
               <span className="font-mono text-xs text-neutral-400 block font-semibold">03</span>
-              <h3 className="font-bold uppercase text-base sm:text-lg text-neutral-900 tracking-tight">
+              <h4 className="font-bold uppercase text-base sm:text-lg text-neutral-900 tracking-tight">
                 Production-ready samples.
-              </h3>
+              </h4>
               <p className="text-neutral-600 text-sm sm:text-[15px] leading-relaxed">
                 Our Kanpur team converts concepts into sample belts using hides from our own facilities, moving smoothly into bulk with clear FOB/CIF terms.
               </p>
@@ -571,13 +665,13 @@ export default function FeatureStack() {
         aria-labelledby="crafted-precision-title"
       >
         <div className="max-w-[1560px] mx-auto px-5 sm:px-8 md:px-12 relative">
-          {/* Mobile: Clean 1+2 Grid | sm+: Tight 3-Image Editorial Stage */}
+          {/* Tight 3-Image Staggered Editorial Stage (Non-overlapping on Mobile) */}
           <div
             ref={stage03Ref}
-            className="relative sm:min-h-[680px] lg:min-h-[780px] mb-8 sm:mb-12"
+            className="relative min-h-[410px] sm:min-h-[680px] lg:min-h-[780px] mb-6 sm:mb-12"
           >
             {/* Base Static Black Headline with Side Number (03) */}
-            <div className="relative sm:absolute sm:inset-x-0 sm:top-0 z-10 pointer-events-none select-none flex items-start gap-2.5 sm:gap-5 md:gap-7">
+            <div className="absolute inset-x-0 top-1 sm:top-0 z-10 pointer-events-none select-none flex items-start gap-2 sm:gap-5 md:gap-7">
               <span className={`${indexBadgeClass} text-neutral-400`}>(03)</span>
               <h2 id="crafted-precision-title" className={`${editorialHeadingClass} text-neutral-950`}>
                 CRAFTED <br />
@@ -585,77 +679,74 @@ export default function FeatureStack() {
               </h2>
             </div>
 
-            {/* Responsive Image Wrapper: Clean Mobile Grid vs Overlapping Stage on sm+ */}
-            <div className="mt-6 sm:mt-0 grid grid-cols-2 gap-3.5 sm:block">
-              {/* IMAGE 1: Top-Right Factory Floor (Full-Width Top Card on Mobile) */}
-              <div
-                ref={s3TopRightImgRef}
-                onMouseEnter={() => setCursorVisible(true)}
-                onMouseLeave={() => setCursorVisible(false)}
-                className="col-span-2 relative sm:absolute sm:right-[6%] md:right-[8%] sm:top-0 w-full sm:w-[44%] md:w-[41%] lg:w-[39%] z-20 sm:cursor-none group transition-transform will-change-transform"
-              >
-                <div className="relative aspect-[16/10] rounded-sm overflow-hidden bg-neutral-900 shadow-md sm:shadow-xl">
-                  <Image
-                    src={EDITORIAL_IMAGES.factoryFloor}
-                    alt="SS International leather belt production floor in Kanpur"
-                    fill
-                    priority
-                    sizes="(max-width: 640px) 92vw, (max-width: 768px) 44vw, 40vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                </div>
-                <p className="mt-2 font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-neutral-500 sm:text-neutral-400 sm:text-right leading-snug">
-                  KANPUR, INDIA &bull; Our People. Our Process. Our Pride.
-                </p>
+            {/* IMAGE 1: Top-Right Factory Floor */}
+            <div
+              ref={s3TopRightImgRef}
+              onMouseEnter={() => setCursorVisible(true)}
+              onMouseLeave={() => setCursorVisible(false)}
+              className="absolute right-0 sm:right-[6%] md:right-[8%] top-0 w-[47%] sm:w-[44%] md:w-[41%] lg:w-[39%] z-20 sm:cursor-none group transition-transform will-change-transform"
+            >
+              <div className="relative aspect-[4/3] sm:aspect-[16/10] rounded-sm overflow-hidden bg-neutral-900 shadow-lg sm:shadow-xl">
+                <Image
+                  src={EDITORIAL_IMAGES.factoryFloor}
+                  alt="SS International leather belt production floor in Kanpur"
+                  fill
+                  priority
+                  sizes="(max-width: 640px) 47vw, (max-width: 768px) 44vw, 40vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
               </div>
-
-              {/* IMAGE 2: Bottom-Left Artisan Stitching */}
-              <div
-                ref={s3BottomLeftImgRef}
-                onMouseEnter={() => setCursorVisible(true)}
-                onMouseLeave={() => setCursorVisible(false)}
-                className="relative sm:absolute sm:left-[8%] sm:top-[25%] w-full sm:w-[36%] md:w-[32%] z-20 sm:cursor-none group transition-transform will-change-transform flex flex-col justify-between"
-              >
-                <div className="relative aspect-[4/3] rounded-sm overflow-hidden bg-neutral-200 shadow-md sm:shadow-lg">
-                  <Image
-                    src={EDITORIAL_IMAGES.stitching}
-                    alt="Precision belt cutting, stitching, finishing and polishing"
-                    fill
-                    sizes="(max-width: 640px) 46vw, (max-width: 768px) 36vw, 34vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                </div>
-                <p className="mt-2 font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-neutral-500 font-medium leading-snug">
-                  CUTTING TO POLISHING &bull; Attention to every detail
-                </p>
-              </div>
-
-              {/* IMAGE 3: Bottom-Center/Right Facility Facade */}
-              <div
-                ref={s3BottomMidImgRef}
-                onMouseEnter={() => setCursorVisible(true)}
-                onMouseLeave={() => setCursorVisible(false)}
-                className="relative sm:absolute sm:left-[46%] md:left-[49%] sm:bottom-0 w-full sm:w-[40%] md:w-[36%] z-20 sm:cursor-none group transition-transform will-change-transform flex flex-col justify-between"
-              >
-                <div className="relative aspect-[4/3] sm:aspect-[16/10] rounded-sm overflow-hidden bg-neutral-200 shadow-md sm:shadow-lg">
-                  <Image
-                    src={EDITORIAL_IMAGES.facade}
-                    alt="SS International manufacturing facility in Kanpur"
-                    fill
-                    sizes="(max-width: 640px) 46vw, (max-width: 768px) 40vw, 38vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                </div>
-                <p className="mt-2 font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-neutral-500 font-medium leading-snug">
-                  HERITAGE MEETS SCALE &bull; Own raw processing &amp; assembly
-                </p>
-              </div>
+              <p className="mt-2 font-mono text-[8.5px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-neutral-500 sm:text-neutral-400 text-right leading-snug">
+                KANPUR, INDIA &bull; Our People. Our Process. Our Pride.
+              </p>
             </div>
 
-            {/* Dynamic Multi-Image Inverted White Text Layer (Desktop/Tablet Only) */}
+            {/* IMAGE 2: Bottom-Left Artisan Stitching */}
+            <div
+              ref={s3BottomLeftImgRef}
+              onMouseEnter={() => setCursorVisible(true)}
+              onMouseLeave={() => setCursorVisible(false)}
+              className="absolute left-0 sm:left-[8%] top-[27%] sm:top-[25%] w-[47%] sm:w-[36%] md:w-[32%] z-20 sm:cursor-none group transition-transform will-change-transform"
+            >
+              <div className="relative aspect-[4/3] rounded-sm overflow-hidden bg-neutral-200 shadow-md sm:shadow-lg">
+                <Image
+                  src={EDITORIAL_IMAGES.stitching}
+                  alt="Precision belt cutting, stitching, finishing and polishing"
+                  fill
+                  sizes="(max-width: 640px) 47vw, (max-width: 768px) 36vw, 34vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+              </div>
+              <p className="mt-2 font-mono text-[8.5px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-neutral-500 font-medium leading-snug">
+                CUTTING TO POLISHING &bull; Attention to every detail
+              </p>
+            </div>
+
+            {/* IMAGE 3: Bottom-Right Facility Facade */}
+            <div
+              ref={s3BottomMidImgRef}
+              onMouseEnter={() => setCursorVisible(true)}
+              onMouseLeave={() => setCursorVisible(false)}
+              className="absolute right-0 left-auto sm:left-[46%] md:left-[49%] sm:right-auto bottom-0 w-[47%] sm:w-[40%] md:w-[36%] z-20 sm:cursor-none group transition-transform will-change-transform"
+            >
+              <div className="relative aspect-[4/3] sm:aspect-[16/10] rounded-sm overflow-hidden bg-neutral-200 shadow-md sm:shadow-lg">
+                <Image
+                  src={EDITORIAL_IMAGES.facade}
+                  alt="SS International manufacturing facility in Kanpur"
+                  fill
+                  sizes="(max-width: 640px) 47vw, (max-width: 768px) 40vw, 38vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+              </div>
+              <p className="mt-2 font-mono text-[8.5px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-neutral-500 font-medium text-right sm:text-left leading-snug">
+                HERITAGE MEETS SCALE &bull; Own raw processing &amp; assembly
+              </p>
+            </div>
+
+            {/* Dynamic Multi-Image Inverted White Text Layer */}
             <div
               ref={s3WhiteTextRef}
-              className="hidden sm:flex absolute inset-x-0 top-0 z-30 pointer-events-none select-none transition-[clip-path] duration-75 ease-out items-start gap-5 md:gap-7"
+              className="absolute inset-x-0 top-1 sm:top-0 z-30 pointer-events-none select-none transition-[clip-path] duration-75 ease-out flex items-start gap-2 sm:gap-5 md:gap-7"
               style={{ clipPath: "polygon(0 0, 0 0, 0 0, 0 0)" }}
               aria-hidden="true"
             >
@@ -722,7 +813,7 @@ export default function FeatureStack() {
         <meta itemProp="url" content="https://www.ssileather.com" />
         <meta
           itemProp="knowsAbout"
-          content="EU REACH Compliant Leather, ISO 9001 Quality Management, Leather Working Group Sourcing, MSME ZED Certified Manufacturing"
+          content="EU REACH Compliant Leather, ISO 9001 Quality Management, ISO 14001 Environmental Management, Leather Working Group Sourcing, MSME ZED Certified Manufacturing"
         />
         <div
           itemProp="address"
@@ -736,13 +827,13 @@ export default function FeatureStack() {
         </div>
 
         <div className="max-w-[1560px] mx-auto px-5 sm:px-8 md:px-12 relative">
-          {/* Mobile: Clean 2-Column Grid | sm+: Layered Editorial Stage */}
+          {/* Staggered Lookbook-Style Editorial Stage on Mobile & Desktop */}
           <div
             ref={stage04Ref}
-            className="relative sm:min-h-[580px] md:min-h-[640px] lg:min-h-[700px] mb-8 sm:mb-12"
+            className="relative min-h-[340px] sm:min-h-[580px] md:min-h-[640px] lg:min-h-[700px] mb-6 sm:mb-12"
           >
             {/* 1. Base Static Black Headline with Side Number (04) */}
-            <div className="relative sm:absolute sm:inset-x-0 sm:top-0 z-10 pointer-events-none select-none flex items-start gap-2.5 sm:gap-5 md:gap-7">
+            <div className="absolute inset-x-0 top-1 sm:top-0 z-10 pointer-events-none select-none flex items-start gap-2 sm:gap-5 md:gap-7">
               <span className={`${indexBadgeClass} text-neutral-400`}>(04)</span>
               <h2 id="built-integrity-title" className={`${editorialHeadingClass} text-neutral-950`}>
                 BUILT ON <br />
@@ -750,55 +841,52 @@ export default function FeatureStack() {
               </h2>
             </div>
 
-            {/* Responsive Image Wrapper: Clean Mobile Grid vs Overlapping Stage on sm+ */}
-            <div className="mt-6 sm:mt-0 grid grid-cols-2 gap-3.5 sm:block">
-              {/* 2. Left Lower Image */}
-              <div
-                ref={s4LeftImgRef}
-                onMouseEnter={() => setCursorVisible(true)}
-                onMouseLeave={() => setCursorVisible(false)}
-                className="relative sm:absolute sm:left-[8%] sm:top-[23%] w-full sm:w-[38%] md:w-[33%] z-20 sm:cursor-none group transition-transform will-change-transform flex flex-col justify-between"
-              >
-                <div className="relative aspect-[4/4.3] sm:aspect-[4/3] rounded-sm overflow-hidden bg-neutral-200 shadow-md sm:shadow-lg">
-                  <Image
-                    src={EDITORIAL_IMAGES.materials}
-                    alt="REACH-compliant genuine leather hides sorted at SS International"
-                    fill
-                    sizes="(max-width: 640px) 46vw, (max-width: 768px) 38vw, 35vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                </div>
-                <p className="mt-2 font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-neutral-500 font-medium leading-snug">
-                  CONSISTENT LEATHER QUALITY &bull; REACH-compliant hides
-                </p>
+            {/* 2. Left Lower Image (Clean Left Column with Gap Below Heading) */}
+            <div
+              ref={s4LeftImgRef}
+              onMouseEnter={() => setCursorVisible(true)}
+              onMouseLeave={() => setCursorVisible(false)}
+              className="absolute left-0 sm:left-[8%] top-[28%] sm:top-[23%] w-[47%] sm:w-[38%] md:w-[33%] z-20 sm:cursor-none group transition-transform will-change-transform"
+            >
+              <div className="relative aspect-[4/3.4] sm:aspect-[4/3] rounded-sm overflow-hidden bg-neutral-200 shadow-md sm:shadow-lg">
+                <Image
+                  src={EDITORIAL_IMAGES.materials}
+                  alt="REACH-compliant genuine leather hides sorted at SS International"
+                  fill
+                  sizes="(max-width: 640px) 47vw, (max-width: 768px) 38vw, 35vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
               </div>
-
-              {/* 3. Right Tall Image */}
-              <div
-                ref={s4RightImgRef}
-                onMouseEnter={() => setCursorVisible(true)}
-                onMouseLeave={() => setCursorVisible(false)}
-                className="relative sm:absolute sm:right-[6%] md:right-[8%] sm:top-0 w-full sm:w-[40%] md:w-[37%] lg:w-[36%] z-20 sm:cursor-none group transition-transform will-change-transform flex flex-col justify-between"
-              >
-                <div className="relative aspect-[4/4.3] sm:aspect-[3.5/4] rounded-sm overflow-hidden bg-neutral-900 shadow-md sm:shadow-xl">
-                  <Image
-                    src={EDITORIAL_IMAGES.solarRoof}
-                    alt="Responsible manufacturing infrastructure at SS International Kanpur"
-                    fill
-                    sizes="(max-width: 640px) 46vw, (max-width: 768px) 40vw, 38vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                </div>
-                <p className="mt-2 font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-neutral-500 sm:text-right font-medium leading-snug">
-                  RESPONSIBLE PRODUCTION &bull; Global compliance standards
-                </p>
-              </div>
+              <p className="mt-2 font-mono text-[8.5px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-neutral-500 font-medium leading-snug">
+                CONSISTENT LEATHER QUALITY &bull; REACH-compliant hides
+              </p>
             </div>
 
-            {/* 4. Dynamic Multi-Image Inverted White Text Layer (Desktop/Tablet Only) */}
+            {/* 3. Right Tall Image (Overlaps Right End of Headline) */}
+            <div
+              ref={s4RightImgRef}
+              onMouseEnter={() => setCursorVisible(true)}
+              onMouseLeave={() => setCursorVisible(false)}
+              className="absolute right-0 sm:right-[6%] md:right-[8%] top-0 w-[47%] sm:w-[40%] md:w-[37%] lg:w-[36%] z-20 sm:cursor-none group transition-transform will-change-transform"
+            >
+              <div className="relative aspect-[3.4/4] sm:aspect-[3.5/4] rounded-sm overflow-hidden bg-neutral-900 shadow-lg sm:shadow-xl">
+                <Image
+                  src={EDITORIAL_IMAGES.solarRoof}
+                  alt="Responsible manufacturing infrastructure at SS International Kanpur"
+                  fill
+                  sizes="(max-width: 640px) 47vw, (max-width: 768px) 40vw, 38vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+              </div>
+              <p className="mt-2 font-mono text-[8.5px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-neutral-500 text-right font-medium leading-snug">
+                RESPONSIBLE PRODUCTION &bull; Global compliance standards
+              </p>
+            </div>
+
+            {/* 4. Dynamic Multi-Image Inverted White Text Layer */}
             <div
               ref={s4WhiteTextRef}
-              className="hidden sm:flex absolute inset-x-0 top-0 z-30 pointer-events-none select-none transition-[clip-path] duration-75 ease-out items-start gap-5 md:gap-7"
+              className="absolute inset-x-0 top-1 sm:top-0 z-30 pointer-events-none select-none transition-[clip-path] duration-75 ease-out flex items-start gap-2 sm:gap-5 md:gap-7"
               style={{ clipPath: "polygon(0 0, 0 0, 0 0, 0 0)" }}
               aria-hidden="true"
             >
@@ -813,9 +901,9 @@ export default function FeatureStack() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-7 sm:gap-10 border-t border-neutral-200 pt-8 sm:pt-10 mb-12 sm:mb-14">
             <div className="space-y-2">
               <span className="font-mono text-xs text-neutral-400 block font-semibold">01</span>
-              <h3 className="font-bold text-lg sm:text-xl text-neutral-950 tracking-tight leading-snug">
+              <h4 className="font-bold text-lg sm:text-xl text-neutral-950 tracking-tight leading-snug">
                 REACH-compliant <br /> materials &amp; testing.
-              </h3>
+              </h4>
               <p className="text-neutral-600 text-sm sm:text-[15px] leading-relaxed">
                 Honest quality in every belt—crafted with EU REACH-compliant hides, LWG-aligned tannery sourcing, and nickel-free hardware to meet strict global buyer standards.
               </p>
@@ -823,9 +911,9 @@ export default function FeatureStack() {
 
             <div className="space-y-2">
               <span className="font-mono text-xs text-neutral-400 block font-semibold">02</span>
-              <h3 className="font-bold text-lg sm:text-xl text-neutral-950 tracking-tight leading-snug">
+              <h4 className="font-bold text-lg sm:text-xl text-neutral-950 tracking-tight leading-snug">
                 ISO 9001 &amp; MSME ZED <br /> quality discipline.
-              </h3>
+              </h4>
               <p className="text-neutral-600 text-sm sm:text-[15px] leading-relaxed">
                 Certified quality management and Zero Defect Zero Effect manufacturing ensure uniform leather grading, stable pricing, and reliable FOB/CIF delivery.
               </p>
@@ -833,18 +921,18 @@ export default function FeatureStack() {
 
             <div className="space-y-2">
               <span className="font-mono text-xs text-neutral-400 block font-semibold">03</span>
-              <h3 className="font-bold text-lg sm:text-xl text-neutral-950 tracking-tight leading-snug">
+              <h4 className="font-bold text-lg sm:text-xl text-neutral-950 tracking-tight leading-snug">
                 Empowering lives <br /> beyond the workshop.
-              </h3>
+              </h4>
               <p className="text-neutral-600 text-sm sm:text-[15px] leading-relaxed">
                 Committed to community welfare in Kanpur—supporting education for underprivileged children, equal learning, and artisan skill development.
               </p>
             </div>
           </div>
 
-          {/* 5-Column Accredited Certifications & Registrations Strip */}
+          {/* 6-Column Accredited Certifications & Registrations Strip (Includes ISO 14001) */}
           <div
-            className="border-y border-neutral-200 py-8 sm:py-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-10 items-center justify-items-center text-center"
+            className="border-y border-neutral-200 py-8 sm:py-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 sm:gap-8 items-center justify-items-center text-center"
             role="list"
             aria-label="SS International Certifications and Compliance Standards"
           >
@@ -854,18 +942,18 @@ export default function FeatureStack() {
                 role="listitem"
                 className="flex flex-col items-center space-y-2.5 sm:space-y-3 group"
               >
-                <div className="relative h-14 sm:h-20 w-24 sm:w-32 flex items-center justify-center">
+                <div className="relative h-14 sm:h-20 w-24 sm:w-28 flex items-center justify-center">
                   <Image
                     src={cert.src}
                     alt={`${cert.name} — ${cert.label}`}
                     width={cert.width}
                     height={cert.height}
-                    sizes="(max-width: 640px) 96px, 128px"
+                    sizes="(max-width: 640px) 96px, 112px"
                     loading="lazy"
-                    className="h-12 sm:h-16 w-auto max-w-[110px] sm:max-w-[120px] object-contain transition-transform duration-300 ease-out group-hover:scale-105 select-none"
+                    className="h-12 sm:h-16 w-auto max-w-[105px] sm:max-w-[115px] object-contain transition-transform duration-300 ease-out group-hover:scale-105 select-none"
                   />
                 </div>
-                <span className="text-[11px] sm:text-xs font-sans text-neutral-700 font-medium max-w-[180px] leading-snug">
+                <span className="text-[11px] sm:text-xs font-sans text-neutral-700 font-medium max-w-[165px] leading-snug">
                   {cert.label}
                 </span>
               </div>
