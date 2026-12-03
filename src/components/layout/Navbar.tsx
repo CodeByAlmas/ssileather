@@ -37,7 +37,7 @@ export default function Navbar() {
         <meta itemProp="url" content="https://www.ssileather.com" />
 
         <div className="max-w-[1560px] mx-auto px-5 sm:px-6 md:px-12 flex items-center justify-between gap-4">
-          {/* Original Leather-Hide Emblem + SS INTERNATIONAL Typography */}
+          {/* Original Leather-Hide Emblem + Elevated SS INTERNATIONAL Typography */}
           <TransitionLink
             href="/"
             onClick={() => setMobileOpen(false)}
@@ -62,13 +62,13 @@ export default function Navbar() {
               aria-hidden="true"
             />
 
-            {/* Editorial Wordmark & Subtitle */}
+            {/* Luxury Editorial Wordmark & Subtitle */}
             <div className="flex flex-col">
-              <span className="font-serif tracking-[0.04em] text-lg sm:text-xl md:text-[1.45rem] font-bold uppercase text-white leading-none transition-opacity duration-300 group-hover:opacity-95">
+              <span className="font-sans font-extrabold tracking-[0.14em] text-base sm:text-lg md:text-[1.28rem] uppercase text-white leading-none transition-opacity duration-300 group-hover:opacity-95">
                 SS INTERNATIONAL
               </span>
-              <span className="text-[7.5px] sm:text-[8.5px] md:text-[9px] font-sans tracking-[0.24em] uppercase text-white/70 mt-1.5 font-medium">
-                LEADING LEATHER GOODS MANUFACTURER
+              <span className="text-[7.5px] sm:text-[8.5px] md:text-[9px] font-mono tracking-[0.22em] uppercase text-white/70 mt-1.5 font-medium">
+                LEADING LEATHER BELT MANUFACTURER
               </span>
             </div>
           </TransitionLink>
@@ -79,7 +79,7 @@ export default function Navbar() {
             aria-label="Primary Navigation"
           >
             <TransitionLink href="/products" className="hover:text-white transition-colors">
-              Lookbook
+              Collection
             </TransitionLink>
             <TransitionLink href="/why-choose-us" className="hover:text-white transition-colors">
               Our approach
@@ -156,7 +156,7 @@ export default function Navbar() {
             onClick={() => setMobileOpen(false)}
             className="block py-2 border-b border-white/10"
           >
-            Lookbook
+            Collection
           </TransitionLink>
           <TransitionLink
             href="/why-choose-us"

@@ -251,7 +251,7 @@ export default function AboutShowcase() {
               </span>
             </div>
 
-            <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
+            <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 sm:gap-8">
               <TransitionLink
                 href="/manufacturing"
                 className="flex items-center justify-between text-xs sm:text-sm font-sans font-medium text-neutral-950 border-b border-neutral-950 pb-2 hover:opacity-70 transition-opacity"
@@ -273,6 +273,14 @@ export default function AboutShowcase() {
                 className="flex items-center justify-between text-xs sm:text-sm font-sans font-medium text-neutral-950 border-b border-neutral-950 pb-2 hover:opacity-70 transition-opacity"
               >
                 <span>See our social &amp; REACH standards</span>
+                <span>↗</span>
+              </TransitionLink>
+
+              <TransitionLink
+                href="/certificates"
+                className="flex items-center justify-between text-xs sm:text-sm font-sans font-medium text-neutral-950 border-b border-neutral-950 pb-2 hover:opacity-70 transition-opacity"
+              >
+                <span>View certificates &amp; reports</span>
                 <span>↗</span>
               </TransitionLink>
             </div>

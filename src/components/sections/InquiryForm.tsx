@@ -1,15 +1,28 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/lib/site";
 
 function sanitizeField(value: string, maxLen: number): string {
   return value.replace(/[<>]/g, "").slice(0, maxLen);
 }
 
+const SCOPE_OPTIONS = [
+  "Formal & Dress Belts",
+  "Casual & Harness Belts",
+  "Ladies Waist & Hip Belts",
+  "Fashion, Polo & Reversible Belts",
+  "Private Label & Custom Buckle Development",
+  "Leather Pet Collars & Leashes",
+  "Refundable Sample Evaluation",
+] as const;
+
 export default function InquiryForm() {
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
   const [form, setForm] = useState({
     firstName: "",
     lastName: "",
@@ -18,6 +31,43 @@ export default function InquiryForm() {
     scope: "",
     specs: "",
   });
+
+  // Pre-fill style code if buyer came from ?style=SS-FB-103
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const styleCode = params.get("style");
+    if (styleCode) {
+      const cleanCode = sanitizeField(styleCode, 40);
+      setForm((prev) => ({
+        ...prev,
+        specs: prev.specs
+          ? prev.specs
+          : `Interested in style ${cleanCode}. Please share FOB/CIF pricing and sample details.`,
+      }));
+    }
+  }, []);
+
+  // Close custom dropdown on outside click or Escape key
+  useEffect(() => {
+    const onPointerDown = (e: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target as Node)
+      ) {
+        setDropdownOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setDropdownOpen(false);
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -42,7 +92,8 @@ export default function InquiryForm() {
         `Order Scope: ${form.scope}`,
         ``,
         `Technical Specifications / MOQ:`,
-        form.specs || "Requesting seasonal catalogue, sample plan, and FOB/CIF quotation.",
+        form.specs ||
+          "Requesting seasonal catalogue, sample plan, and FOB/CIF quotation.",
       ].join("\n")
     );
     return `mailto:${SITE.email}?subject=${subject}&body=${body}`;
@@ -50,11 +101,7 @@ export default function InquiryForm() {
 
   if (sent) {
     return (
-      <div
-        className="py-6 sm:py-8 space-y-5"
-        role="status"
-        aria-live="polite"
-      >
+      <div className="py-6 sm:py-8 space-y-5" role="status" aria-live="polite">
         <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-neutral-500 font-semibold block">
           INQUIRY LOGGED // SS INTERNATIONAL KANPUR
         </span>
@@ -172,33 +219,84 @@ export default function InquiryForm() {
         </div>
       </div>
 
-      <div>
+      {/* Custom Editorial Light Dropdown (Fixes dark native OS select popup) */}
+      <div ref={dropdownRef} className="relative">
         <label
-          htmlFor="inq-scope"
+          id="inq-scope-label"
           className="block font-mono text-[10px] uppercase tracking-[0.18em] text-neutral-500 mb-2"
         >
           Order Scope / Target Product *
         </label>
-        <select
-          id="inq-scope"
+
+        {/* Hidden required input for native form validation */}
+        <input
+          tabIndex={-1}
+          aria-hidden="true"
           required
           value={form.scope}
-          onChange={(e) => setForm({ ...form, scope: e.target.value })}
-          className="w-full border-b border-neutral-300 py-2.5 text-sm font-sans text-neutral-950 focus:outline-none focus:border-neutral-950 transition-colors bg-transparent"
+          onChange={() => {}}
+          className="sr-only"
+        />
+
+        <button
+          type="button"
+          aria-haspopup="listbox"
+          aria-expanded={dropdownOpen}
+          aria-labelledby="inq-scope-label"
+          onClick={() => setDropdownOpen((prev) => !prev)}
+          className="w-full border-b border-neutral-300 focus:border-neutral-950 py-2.5 text-left text-sm font-sans flex items-center justify-between gap-4 bg-transparent transition-colors cursor-pointer focus:outline-none"
         >
-          <option value="">Select Category</option>
-          <option value="Formal & Dress Belts">Formal &amp; Dress Belts</option>
-          <option value="Casual & Harness Belts">Casual &amp; Harness Belts</option>
-          <option value="Ladies Waist & Hip Belts">Ladies Waist &amp; Hip Belts</option>
-          <option value="Fashion, Polo & Reversible Belts">
-            Fashion, Polo &amp; Reversible Belts
-          </option>
-          <option value="Private Label & Custom Buckle Development">
-            Private Label &amp; Custom Buckle Development
-          </option>
-          <option value="Pet Collars & Leashes">Leather Pet Collars &amp; Leashes</option>
-          <option value="Refundable Sample Evaluation">Refundable Sample Evaluation</option>
-        </select>
+          <span className={form.scope ? "text-neutral-950 font-medium" : "text-neutral-400"}>
+            {form.scope || "Select Category"}
+          </span>
+          <svg
+            viewBox="0 0 20 20"
+            className={`w-4 h-4 text-neutral-600 shrink-0 transition-transform duration-200 ${
+              dropdownOpen ? "rotate-180" : ""
+            }`}
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M5 7.5L10 12.5L15 7.5"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+
+        {dropdownOpen && (
+          <ul
+            role="listbox"
+            aria-labelledby="inq-scope-label"
+            className="absolute left-0 right-0 top-full mt-1.5 z-30 bg-white border border-neutral-200 rounded-sm shadow-xl max-h-64 overflow-y-auto divide-y divide-neutral-100"
+          >
+            {SCOPE_OPTIONS.map((option) => {
+              const isSelected = form.scope === option;
+              return (
+                <li
+                  key={option}
+                  role="option"
+                  aria-selected={isSelected}
+                  onClick={() => {
+                    setForm({ ...form, scope: option });
+                    setDropdownOpen(false);
+                  }}
+                  className={`px-4 py-3 text-sm font-sans cursor-pointer flex items-center justify-between transition-colors ${
+                    isSelected
+                      ? "bg-neutral-950 text-white font-medium"
+                      : "text-neutral-900 hover:bg-[#F8F7F4]"
+                  }`}
+                >
+                  <span>{option}</span>
+                  {isSelected && <span aria-hidden="true">&#10003;</span>}
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </div>
 
       <div>
