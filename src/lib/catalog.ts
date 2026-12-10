@@ -34,7 +34,7 @@ export const BELT_CATEGORIES: BeltCategory[] = [
     shortTitle: "Tailored & Formals",
     codePrefix: "SS-FB",
     startNum: 102,
-    endNum: 119,
+    endNum: 117,
     folder: "/products/tailored-formals",
     tagline: "Structured dress profiles, clean edge burnishing & executive buckles.",
     description:
@@ -43,7 +43,7 @@ export const BELT_CATEGORIES: BeltCategory[] = [
     defaultWidth: "30mm – 35mm",
     defaultFinish: "Multi-coat burnished edge & satin nickel / brushed brass buckle",
     highlights: [
-      "18 export-ready formal styles (SS-FB-102 to SS-FB-119)",
+      "16 export-ready formal styles (SS-FB-102 to SS-FB-117)",
       "EU REACH-compliant hides & EN 1811 nickel-free hardware",
       "Custom brand logo debossing on strap tail & keeper loop",
     ],
@@ -76,7 +76,7 @@ export const BELT_CATEGORIES: BeltCategory[] = [
     shortTitle: "Women's & Ladies",
     codePrefix: "SS-LB",
     startNum: 102,
-    endNum: 120,
+    endNum: 122,
     folder: "/products/womens-ladies",
     tagline: "Refined waist silhouettes, slim dress profiles & statement hardware.",
     description:
@@ -85,7 +85,7 @@ export const BELT_CATEGORIES: BeltCategory[] = [
     defaultWidth: "20mm – 35mm",
     defaultFinish: "Fine-turned edges & polished light-gold / silver hardware",
     highlights: [
-      "19 women's & ladies belt styles (SS-LB-102 to SS-LB-120)",
+      "21 women's & ladies belt styles (SS-LB-102 to SS-LB-122)",
       "Custom seasonal Pantone dyeing & embossed textures",
       "1–2 week rapid sample turnaround from our Kanpur studio",
     ],
